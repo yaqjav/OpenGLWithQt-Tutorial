@@ -6,10 +6,12 @@ Each checkbox is one task. Update the linked section and the example code it dir
 
 Main topics was checked against the Qt 6.8 reference. This documentation change did not require a build.
 
+Supported platforms and OpenGL version was checked against the Qt 6.8 reference, Apple documentation and the example sources. No build or runtime checks were run for this section.
+
 ## Introduction
 - [ ] [Chapter opening](docs/en.html#_einf%C3%BChrung)
 - [x] [Main topics](docs/en.html#_kernthemen)
-- [ ] [Supported platforms and OpenGL version](docs/en.html#_plattformunterst%C3%BCtzung_und_opengl_version)
+- [x] [Supported platforms and OpenGL version](docs/en.html#_plattformunterst%C3%BCtzung_und_opengl_version)
 - [ ] [Getting started](docs/en.html#_grundlagen)
 
 ## 1. Tutorial 01: OpenGL in a QWindow
