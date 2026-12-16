@@ -1,8 +1,26 @@
 # Qt 6 migration
 
-Migrate the English tutorial section by section on the qt6 branch. Use the Qt 6.8 documentation as a reference baseline. Establish and report the tested Qt versions as examples are ported.
+Migrate the Polish and English tutorial section by section on the `qt6` branch. Use the Qt 6.8 documentation as a reference baseline. Record the Qt versions and platforms used to build and run each example.
 
-Each checkbox is one task. Update the linked section and the example code it directly depends on, check the relevant Qt documentation, and record any build or runtime checks. A chapter opening and its subsections are separate tasks.
+Each checkbox is one task. Keep API identifiers unchanged in both languages. For a LearnOpenGL topic, explain the same graphics concept using Qt, provide an exercise with an expected result, and build and verify it before marking the lesson complete. Record separate results for framebuffer tests and visible-window tests.
+
+## LearnOpenGL with Qt 6
+
+- [x] [Creating a window and Hello Window](docs/en.html#qt6-learning-path): configure a Qt OpenGL surface and context, initialize access to OpenGL functions, and let Qt deliver paint events.
+- [x] [Hello Triangle](docs/en.html#_tutorial_01_opengl_innerhalb_eines_qwindow): upload and describe vertex data, use the shader program, and draw a frame. Windows, Qt 6.12.0 and MinGW. The framebuffer showed the expected triangle and background colors.
+- [x] [Shaders](docs/en.html#qt6-shader-exercise): edit the fragment shader, set a uniform from Qt, and interpolate a vertex output. Built and verified all three changes using pixel checks on the same Windows kit.
+- [x] [Basic Lighting](docs/en.html#qt6-basic-lighting): render ambient, diffuse, specular and their sum. The example compiled and its four-mode framebuffer self-test passed with Qt 6.12.0 and MinGW on Windows.
+- [ ] Check the actual windows, frame presentation and lighting controls on the Windows desktop.
+- [ ] [Hello Triangle: indexed drawing](https://learnopengl.com/Getting-started/Hello-Triangle): carry the EBO exercise into Tutorial 02.
+- [ ] [Textures](https://learnopengl.com/Getting-started/Textures): build the sampler and texture-coordinate exercise with `QOpenGLTexture`.
+- [ ] [Transformations](https://learnopengl.com/Getting-started/Transformations): pass a transformation to GLSL with `QMatrix4x4`.
+- [ ] [Coordinate Systems](https://learnopengl.com/Getting-started/Coordinate-Systems): demonstrate model, view and projection transforms and depth testing.
+- [ ] [Camera](https://learnopengl.com/Getting-started/Camera): use the Qt event loop and input events to control the view.
+- [ ] [Colors](https://learnopengl.com/Lighting/Colors): add the separate light-color exercise and visualize the light source.
+- [ ] [Materials](https://learnopengl.com/Lighting/Materials): expose strengths and shininess as material properties.
+- [ ] [Lighting maps](https://learnopengl.com/Lighting/Lighting-maps): add diffuse and specular maps with Qt textures.
+- [ ] [Light casters](https://learnopengl.com/Lighting/Light-casters): verify directional, point and spot lights.
+- [ ] [Multiple lights](https://learnopengl.com/Lighting/Multiple-lights): combine lights in the Qt example.
 
 Main topics was checked against the Qt 6.8 reference. This documentation change did not require a build.
 

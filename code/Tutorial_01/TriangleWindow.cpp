@@ -20,17 +20,21 @@ TriangleWindow::TriangleWindow() :
 
 
 TriangleWindow::~TriangleWindow() {
-	// resource cleanup
+	// Closing before the first render leaves no OpenGL resources to clean up.
+	if (!m_context)
+		return;
 
-	// since we release resources related to an OpenGL context,
-	// we make this context current before cleaning up our resources
-	bool success = m_context->makeCurrent(this);
-	if (!success)
-		qDebug() << "Cannot make OpenGL context current.";
-
-	m_vao.destroy();
-	m_vertexBufferObject.destroy();
+	const bool contextIsCurrent = m_context->makeCurrent(this);
+	if (contextIsCurrent) {
+		m_vao.destroy();
+		m_vertexBufferObject.destroy();
+	}
+	else {
+		qWarning() << "Failed to make the OpenGL context current during cleanup.";
+	}
 	delete m_program;
+	if (contextIsCurrent)
+		m_context->doneCurrent();
 }
 
 
@@ -72,13 +76,12 @@ void TriangleWindow::initialize() {
 	// int bufSize = sizeof(vertices) = 9 * sizeof(float) = 9*4 = 36 bytes
 	m_vertexBufferObject.allocate(vertices, sizeof(vertices) ); // copy data into buffer
 
-	// Initialize the Vertex Array Object (VAO) to record and remember subsequent attribute assocations with
-	// generated vertex buffer(s)
+	// The VAO records each vertex attribute's layout and its vertex buffer.
 	m_vao.create(); // create underlying OpenGL object
 	m_vao.bind(); // sets the Vertex Array Object current to the OpenGL context so it monitors attribute assignments
 
 	// now all following enableAttributeArray(), disableAttributeArray() and setAttributeBuffer() calls are
-	// "recorded" in the currently bound VBA.
+	// "recorded" in the currently bound VAO.
 
 	// Enable attribute array at layout location 0
 	m_program->enableAttributeArray(0);
@@ -105,8 +108,7 @@ void TriangleWindow::render() {
 
 	// use our shader program
 	m_program->bind();
-	// bind the vertex array object, which in turn binds the vertex buffer object and
-	// sets the attribute buffer in the OpenGL context
+	// Use the attribute layout and vertex buffer association recorded in the VAO.
 	m_vao.bind();
 	// now draw the triangles:
 	// - GL_TRIANGLES - draw individual triangles

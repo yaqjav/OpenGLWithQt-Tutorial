@@ -181,7 +181,7 @@ pre.rouge .gs {
 <link rel="alternate" hreflang="pl" href="pl.html"><link rel="alternate" hreflang="en" href="en.html"><link rel="alternate" hreflang="de" href="de.html"></head>
 <body class="article toc2 toc-left">
 <div id="header">
-<h1>OpenGL + Qt Tutorial</h1><nav aria-label="Languages" style="margin-block:1rem"><a href="./" style="margin-right:1rem">Languages</a><a href="pl.html" lang="pl" hreflang="pl" style="margin-right:1rem">Polski</a><a href="en.html" lang="en" hreflang="en" style="margin-right:1rem" aria-current="page">English</a><a href="de.html" lang="de" hreflang="de">Deutsch</a></nav><p style="font-size:.875rem">Machine-assisted translation of Andreas Nicolai’s German tutorial. This branch is a work-in-progress Qt 6 port of the English edition. Sections awaiting migration still describe Qt 5.</p>
+<h1>OpenGL + Qt Tutorial</h1><nav aria-label="Languages" style="margin-block:1rem"><a href="./" style="margin-right:1rem">Languages</a><a href="pl.html" lang="pl" hreflang="pl" style="margin-right:1rem">Polski</a><a href="en.html" lang="en" hreflang="en" style="margin-right:1rem" aria-current="page">English</a><a href="de.html" lang="de" hreflang="de">Deutsch</a></nav><p style="font-size:.875rem">Machine-assisted translation of Andreas Nicolai’s German tutorial. This preview combines LearnOpenGL exercises with Andreas Nicolai’s Qt tutorial. Sections awaiting migration still describe Qt 5.</p>
 <div class="details">
 <span id="author" class="author">Andreas Nicolai</span><br>
 <span id="email" class="email"><a href="mailto:andreas.nicolai@gmx.net">andreas.nicolai@gmx.net</a></span><br>
@@ -193,6 +193,7 @@ pre.rouge .gs {
 <ul class="sectlevel1">
 <li><a href="#_einführung">Introduction</a>
 <ul class="sectlevel2">
+<li><a href="#qt6-learning-path">LearnOpenGL with Qt 6</a></li>
 <li><a href="#_kernthemen">Main topics</a></li>
 <li><a href="#_plattformunterstützung_und_opengl_version">Supported platforms and OpenGL version</a></li>
 <li><a href="#_grundlagen">Getting started</a></li>
@@ -214,9 +215,11 @@ pre.rouge .gs {
 <li><a href="#_resourcenfreigabe">1.3.4. Releasing resources</a></li>
 </ul>
 </li>
+<li><a href="#qt6-shader-exercise">GLSL exercise: a uniform and a gradient</a></li>
 <li><a href="#_das_hauptprogramm">1.4. The main program</a></li>
 </ul>
 </li>
+<li><a href="#qt6-basic-lighting">Basic lighting with Qt 6</a></li>
 <li><a href="#_tutorial_02_alternative_die_klasse_qopenglwindow">2. Tutorial 02: An alternative: the QOpenGLWindow class</a>
 <ul class="sectlevel2">
 <li><a href="#_verwendung_der_klasse">2.1. Using the class</a></li>
@@ -414,6 +417,22 @@ pre.rouge .gs {
 <p><a href="https://github.com/ghorwin/OpenGLWithQt-Tutorial/issues" class="bare">https://github.com/ghorwin/OpenGLWithQt-Tutorial/issues</a></p>
 </div>
 <div class="sect2">
+<h3 id="qt6-learning-path">LearnOpenGL with Qt 6</h3>
+<div class="paragraph">
+<p>Follow the OpenGL concepts in LearnOpenGL and practice them in Qt. You will create a window, upload vertices, write GLSL and pass data from C++ to the GPU. Qt handles the window, events and access to OpenGL functions.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li><p><strong>Window and first draw.</strong> Follow <a href="https://learnopengl.com/Getting-started/Hello-Window">Hello Window</a> and <a href="https://learnopengl.com/Getting-started/Hello-Triangle">Hello Triangle</a> in <a href="#_tutorial_01_opengl_innerhalb_eines_qwindow">Tutorial 01</a>. Build and trace a frame from <code>QWindow</code> to <code>glDrawArrays()</code>.</p></li>
+<li><p><strong>GLSL.</strong> Work through <a href="#qt6-shader-exercise">the color exercises</a> alongside <a href="https://learnopengl.com/Getting-started/Shaders">Shaders</a>. Set a uniform from Qt and pass a value between shader stages.</p></li>
+<li><p><strong>First lighting exercise.</strong> Use <a href="#qt6-basic-lighting">Basic Lighting with Qt</a> to build a simple Phong shader and inspect ambient, diffuse and specular light separately. The project already sets up the view, so you can start here immediately after the triangle.</p></li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The next topics to integrate are indexed drawing from <a href="https://learnopengl.com/Getting-started/Hello-Triangle">Hello Triangle</a>, then <a href="https://learnopengl.com/Getting-started/Textures">Textures</a>, <a href="https://learnopengl.com/Getting-started/Transformations">Transformations</a>, <a href="https://learnopengl.com/Getting-started/Coordinate-Systems">Coordinate Systems</a> and <a href="https://learnopengl.com/Getting-started/Camera">Camera</a>. The original tutorial already has sections on <a href="#_zeichnen_mit_index_elementpuffern">index buffers</a>, <a href="#_tutorial_08_texturen_mit_qopengltexture">textures</a> and <a href="#_transformationsmatrizen_und_kamera">matrices and the camera</a>. Those sections still await the Qt 6 migration and build checks.</p>
+</div>
+</div>
+<div class="sect2">
 <h3 id="_kernthemen">Main topics</h3>
 <div class="paragraph">
 <p>This tutorial explores how to add desktop OpenGL rendering to Qt 6 applications. The examples start with a native <code>QWindow</code>, then show how <code>QOpenGLWindow</code> handles the rendering lifecycle and how <code>QOpenGLWidget</code> fits into a Qt Widgets layout.</p>
@@ -545,7 +564,26 @@ pre.rouge .gs {
 </tbody></table>
 </div>
 <div class="paragraph">
-<p>The tutorial itself is based on the Qt example "OpenGLWindow" and on the tutorial <a href="https://learnopengl.com/Getting-started/Hello-Triangle" class="bare">https://learnopengl.com/Getting-started/Hello-Triangle</a>.</p>
+<p>Follow the first LearnOpenGL lessons using this Qt project. Start with the build above, then trace one frame from the window to the shaders.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Create the window and context.</strong> In <code>main.cpp</code>, <code>QGuiApplication</code> starts the Qt application. Configure OpenGL 3.3 core in <code>QSurfaceFormat</code>, call <code>window.setFormat(format)</code> before <code>show()</code> and let <code>app.exec()</code> handle events. <code>OpenGLWindow</code> selects an OpenGL surface and creates a <code>QOpenGLContext</code> on the first render. It calls <code>makeCurrent(this)</code> to use that context for this window, then <code>initializeOpenGLFunctions()</code> to initialise Qt’s OpenGL function access. These two steps cover the jobs of GLFW’s <code>glfwMakeContextCurrent()</code> and the GLAD loader. <a href="https://learnopengl.com/Getting-started/Creating-a-window">LearnOpenGL: Creating a window</a> · <a href="https://learnopengl.com/Getting-started/Hello-Window">Hello Window</a>.</p>
+</li>
+<li>
+<p><strong>Send three vertices to OpenGL.</strong> In <code>TriangleWindow::initialize()</code>, <code>QOpenGLShaderProgram</code> compiles and links the vertex and fragment shaders. <code>QOpenGLBuffer::allocate()</code> copies the three positions into the vertex buffer (VBO). With the <code>QOpenGLVertexArrayObject</code> (VAO) bound, <code>setAttributeBuffer(0, GL_FLOAT, 0, 3)</code> tells OpenGL where to read three floats per vertex for the shader input at location 0. The VAO remembers that layout and its buffer association. <a href="https://learnopengl.com/Getting-started/Hello-Triangle">LearnOpenGL: Hello Triangle</a>.</p>
+</li>
+<li>
+<p><strong>Draw and present the frame.</strong> <code>OpenGLWindow</code> calls <code>renderNow()</code> in response to expose and update events. In <code>TriangleWindow::render()</code>, <code>glViewport()</code> uses the window size in pixels, <code>glClear()</code> clears the background, and <code>glDrawArrays(GL_TRIANGLES, 0, 3)</code> draws one triangle with the bound program and VAO. Back in <code>renderNow()</code>, <code>swapBuffers(this)</code> presents the result.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><strong>Try it.</strong> In <code>shaders/uniform_color.frag</code>, set <code>FragColor = vec4(0.1, 0.8, 0.2, 1.0);</code> and rebuild. The fragment shader supplies the triangle colour, so the triangle should turn green while the background colour from <code>glClearColor()</code> stays dark blue.</p>
+</div>
+<div class="paragraph">
+<p>The window implementation also draws on Qt’s <a href="https://doc.qt.io/qt-6.8/qtopengl-openglwindow-example.html">OpenGL Window</a> example.</p>
 </div>
 <div class="paragraph">
 <p>Qt offers several ways to render OpenGL content. We’ll start with <code>QWindow</code>, which wraps a native operating system window and lets you render close to the platform level.</p>
@@ -581,7 +619,7 @@ pre.rouge .gs {
 </td>
 <td class="content">
 <div class="paragraph">
-<p>The macro <code>Q_DECL_OVERRIDE</code> becomes the keyword <code>override</code> if the compiler supports this (C++11 allows). Since this can actually be assumed at Qt 5, you could always write <code>override</code>.</p>
+<p><code>Q_DECL_OVERRIDE</code> is the macro used in the example. In Qt 6 code you can use the C++ keyword <code>override</code> directly.</p>
 </div>
 </td>
 </tr>
@@ -600,7 +638,7 @@ pre.rouge .gs {
 </div>
 </div>
 <div class="paragraph">
-<p>By calling <a href="https://doc.qt.io/qt-5/qwindow.html#setSurfaceType">the setSurfaceType(QWindow::OpenGLSurface)</a> function, you specify that you want to create a native OpenGL window.</p>
+<p>Call <a href="https://doc.qt.io/qt-6.8/qwindow.html#setSurfaceType"><code>setSurfaceType(QWindow::OpenGLSurface)</code></a> to select an OpenGL drawing surface for the window.</p>
 </div>
 <div class="paragraph">
 <p>The Qt Framework now sends two interesting events:</p>
@@ -616,7 +654,7 @@ pre.rouge .gs {
 </ul>
 </div>
 <div class="paragraph">
-<p>Handle the second event by overriding <a href="https://doc.qt.io/qt-5/qwindow.html#exposeEvent">void exposeEvent(QExposeEvent *event)</a>.</p>
+<p>Handle the second event by overriding <a href="https://doc.qt.io/qt-6.8/qwindow.html#exposeEvent"><code>QWindow::exposeEvent()</code></a>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -685,7 +723,7 @@ pre.rouge .gs {
 <p>There are two pure virtual functions<code>initialize()</code> and <code>render()</code>, without which no OpenGL program can be used. Therefore, we require users of this base class to provide these functions (content will be explained later).</p>
 </div>
 <div class="paragraph">
-<p>In addition to <code>renderNow()</code>, which has already been called above, and whose task is <em>immediate</em> OpenGL drawing, there is another function <code>renderLater()</code>. Their task is ultimately to request a new-character call to match the vertical sync, which ultimately corresponds to the sending of an <code>UpdateRequest</code> event into the application event loop. This is the <a href="https://doc.qt.io/qt-5/qwindow.html#requestUpdate">requestUpdate</a>() function:</p>
+<p><code>renderNow()</code> draws the frame immediately. <code>renderLater()</code> calls <a href="https://doc.qt.io/qt-6.8/qwindow.html#requestUpdate"><code>QWindow::requestUpdate()</code></a> to schedule a <code>QEvent::UpdateRequest</code> for the window.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -697,7 +735,7 @@ pre.rouge .gs {
 </div>
 </div>
 <div class="paragraph">
-<p>You can also save yourself the function and directly call the slot <code>requestUpdate()</code>, but the designation ultimately indicates that the next VSync will not be drawn until the next VSync.</p>
+<p>You can also call <code>requestUpdate()</code> directly.</p>
 </div>
 <div class="paragraph">
 <p>For synchronization with refresh rates, you can anticipate two things at this point:</p>
@@ -708,18 +746,18 @@ pre.rouge .gs {
 <p>It is double buffered</p>
 </li>
 <li>
-<p>Qt is configured by default that <code>QEvent::UpdateRequest</code> is always sent to a VSync. Of course, at a refresh rate of 60Hz, it is assumed that the time until the character buffer is switched is no more than ~16 ms.</p>
+<p>Qt delivers <code>QEvent::UpdateRequest</code> in sync with the display refresh on platforms that support it. Elsewhere Qt schedules it after a short delay.</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>The variant with the sending of the <code>UpdateRequest</code> into the event loop has the advantage that several calls of this function (e.g. via signal slot connection) within a sync cycle (i.e. within 16 ms) are ultimately combined into one event, and thus only <em>once</em> each VSync is drawn<em>.</em> Otherwise, it would also be a waste of computing time.</p>
+<p>Several calls to <code>requestUpdate()</code> before Qt delivers the event result in one update event.</p>
 </div>
 <div class="paragraph">
 <p>Finally, reference is made to the new private member variable <code>m_context</code>. This context ultimately encapsulates the native OpenGL context, i.e. the state machine used in OpenGL. Although this is generated dynamically, we do not need a destructor, because we also automatically clean <code>m_context</code> via the QObject parent relationship.</p>
 </div>
 <div class="paragraph">
-<p>In the constructor we initialize the pointer variable with a nulltr.</p>
+<p>The constructor initializes <code>m_context</code> to <code>nullptr</code>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -744,40 +782,47 @@ pre.rouge .gs {
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="c++"><span class="kt">void</span> <span class="n">OpenGLWindow</span><span class="o">::</span><span class="n">renderNow</span><span class="p">()</span> <span class="p">{</span>
-    <span class="c1">// only render if exposed</span>
-	<span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="n">isExposed</span><span class="p">())</span>
-		<span class="k">return</span><span class="p">;</span>
+<pre><code>void OpenGLWindow::renderNow()  {
+    if (!isExposed())
+        return;
 
-	<span class="kt">bool</span> <span class="n">needsInitialize</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span>
+    const bool needsInitialize = m_context == nullptr;
+    if (needsInitialize) {
+        m_context = new QOpenGLContext(this);
+        m_context-&gt;setFormat(requestedFormat());
+        if (!m_context-&gt;create()) {
+            qWarning() &lt;&lt; "Failed to create an OpenGL context.";
+            delete m_context;
+            m_context = nullptr;
+            return;
+        }
+    }
 
-	<span class="c1">// initialize on first call</span>
-	<span class="k">if</span> <span class="p">(</span><span class="n">m_context</span> <span class="o">==</span> <span class="nb">nullptr</span><span class="p">)</span> <span class="p">{</span>
-		<span class="n">m_context</span> <span class="o">=</span> <span class="k">new</span> <span class="n">QOpenGLContext</span><span class="p">(</span><span class="k">this</span><span class="p">);</span>
-		<span class="n">m_context</span><span class="o">-&gt;</span><span class="n">setFormat</span><span class="p">(</span><span class="n">requestedFormat</span><span class="p">());</span>
-		<span class="n">m_context</span><span class="o">-&gt;</span><span class="n">create</span><span class="p">();</span>
+    if (!m_context-&gt;makeCurrent(this)) {
+        qWarning() &lt;&lt; "Failed to make the OpenGL context current.";
+        if (needsInitialize) {
+            delete m_context;
+            m_context = nullptr;
+        }
+        return;
+    }
 
-		<span class="n">needsInitialize</span> <span class="o">=</span> <span class="nb">true</span><span class="p">;</span>
-	<span class="p">}</span>
+    if (needsInitialize) {
+        initializeOpenGLFunctions();
+        initialize(); // user code
+    }
 
-	<span class="n">m_context</span><span class="o">-&gt;</span><span class="n">makeCurrent</span><span class="p">(</span><span class="k">this</span><span class="p">);</span>
+    render(); // user code
 
-	<span class="k">if</span> <span class="p">(</span><span class="n">needsInitialize</span><span class="p">)</span> <span class="p">{</span>
-		<span class="n">initializeOpenGLFunctions</span><span class="p">();</span>
-		<span class="n">initialize</span><span class="p">();</span> <span class="c1">// call user code</span>
-	<span class="p">}</span>
-
-	<span class="n">render</span><span class="p">();</span> <span class="c1">// call user code</span>
-
-	<span class="n">m_context</span><span class="o">-&gt;</span><span class="n">swapBuffers</span><span class="p">(</span><span class="k">this</span><span class="p">);</span>
-<span class="p">}</span></code></pre>
+    m_context-&gt;swapBuffers(this);
+}</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>The function is called once by <code>exposeEvent()</code> and <code>event()</code>. In both cases, only should be drawn if the window is actually visible. Therefore, the function <code>isExposed()</code> is first used to check whether it is visible at all. If not, get out.</p>
+<p><code>exposeEvent()</code> and the <code>QEvent::UpdateRequest</code> branch of <code>event()</code> call <code>renderNow()</code>. The <code>isExposed()</code> check skips rendering while the window is not exposed.</p>
 </div>
 <div class="paragraph">
-<p>Now comes the above-mentioned initialization-at-first-use. First, the <code>QOpenGLContext</code> object is created. Next, various OpenGL-specific requirements are set, with the formats set in the QWindow-set to the QOpenGLContext.</p>
+<p>On the first call that can draw, <code>renderNow()</code> constructs a <code>QOpenGLContext</code> and passes the requested surface format to <code>QOpenGLContext::setFormat()</code>.</p>
 </div>
 <div class="admonitionblock important">
 <table>
@@ -787,20 +832,20 @@ pre.rouge .gs {
 </td>
 <td class="content">
 <div class="paragraph">
-<p><a href="https://doc.qt.io/qt-5/qwindow.html#requestedFormat">The requestedFormat()</a> function returns the interface format set for <code>QWindow</code> (<code>QSurfaceFormat</code>). This contains settings for the color and depth buffers, and also for the anti-aliasing of the OpenGL render.</p>
+<p><a href="https://doc.qt.io/qt-6.8/qwindow.html#requestedFormat"><code>QWindow::requestedFormat()</code></a> returns the <code>QSurfaceFormat</code> requested for the window. It can describe the OpenGL version and profile, the color and depth buffer sizes, and the number of samples used for multisampling.</p>
 </div>
 <div class="paragraph">
-<p>At the time of initialization of the OpenGL context, this format must have already been set for the QWindow, i.e<em>. before</em> the first time <code>show()</code> for the OpenGLWindow is called.</p>
+<p>In <code>main.cpp</code>, call <code>window.setFormat(format)</code> before <code>window.show()</code> so the format is available when Qt creates the native window.</p>
 </div>
 <div class="paragraph">
-<p>If you want to avoid this source of error, you actually have to move the initialization to a special function under request of the desired <code>QSurfaceFormat</code>.</p>
+<p>To inspect the format you actually received, call <a href="https://doc.qt.io/qt-6.8/qopenglcontext.html#format"><code>QOpenGLContext::format()</code></a> after <code>create()</code> succeeds. The platform may return a different format.</p>
 </div>
 </td>
 </tr>
 </tbody></table>
 </div>
 <div class="paragraph">
-<p>With the call of <code>m_context-&gt;create()</code>, the OpenGL context (i.e. state) is created, using the pre-set format parameters.</p>
+<p><code>m_context-&gt;create()</code> asks Qt to create the native OpenGL context using those settings.</p>
 </div>
 <div class="admonitionblock tip">
 <table>
@@ -810,21 +855,23 @@ pre.rouge .gs {
 </td>
 <td class="content">
 <div class="paragraph">
-<p>If you want to change the format parameters later (e.g. Antialiasing), so first the format in the context object must be re-set and then <code>create()</code> create re-invoked. This will delete and replace the previous context.</p>
+<p>To try different settings, change <code>format</code> in <code>main.cpp</code> before <code>window.setFormat(format)</code> and run the example again.</p>
 </div>
 </td>
 </tr>
 </tbody></table>
 </div>
 <div class="paragraph">
-<p>After the context has been created, the most important functions <code>makeCurrent()</code> and <code>swapBuffers()</code> are available.</p>
+<p>Once the context exists, <code>makeCurrent()</code> prepares it for drawing and <code>swapBuffers()</code> presents the rendered frame.</p>
 </div>
 <div class="paragraph">
-<p>The call <code>m_context-&gt;makeCurrent(this)</code> transfers the content of the context object to the OpenGL state.</p>
+<p><code>m_context-&gt;makeCurrent(this)</code> makes the context current on this thread for the window, so the following OpenGL calls apply to that context.</p>
 </div>
 <div class="paragraph">
-<p>The second step of initialization is to call the function
-<a href="https://doc.qt.io/qt-5/qopenglfunctions.html#initializeOpenGLFunctions">QOpenGLFunctions::initializeOpenGLFunctions</a>(). Ultimately, the platform-specific OpenGL libraries are dynamically integrated and the function hands are brought to the native OpenGL functions (<code>glXXX...</code>).</p>
+<p>If <code>create()</code> or <code>makeCurrent()</code> returns <code>false</code>, the code logs a warning and skips the frame. If the first attempt fails, the next render request can retry initialization.</p>
+</div>
+<div class="paragraph">
+<p><a href="https://doc.qt.io/qt-6.8/qopenglfunctions.html#initializeOpenGLFunctions"><code>QOpenGLFunctions::initializeOpenGLFunctions()</code></a> then resolves the OpenGL functions for the current context.</p>
 </div>
 <div class="paragraph">
 <p>Finally, <code>initialize()</code> function with user-specific initializations is called.</p>
@@ -940,7 +987,7 @@ pre.rouge .gs {
 <p>There are now a number of ways to add shader programs. For the simple triangle, we only need a vertex shader and a fragment shader program. The implementations of these shaders are stored in two files:</p>
 </div>
 <div class="listingblock">
-<div class="title">Vertex-Shader: shader/pass_through.vert</div>
+<div class="title">Vertex-Shader: shaders/pass_through.vert</div>
 <div class="content">
 <pre class="rouge highlight"><code data-lang="c"><span class="cp">#version 330 core
 </span>
@@ -969,7 +1016,7 @@ pre.rouge .gs {
 </div>
 </div>
 <div class="paragraph">
-<p>The vertex shader simply pushes out the vertex coordinates (as vec3) as vec4 without any transformation. And the fragmentation shader simply gives out the same color (dark red).</p>
+<p>The vertex shader simply pushes out the vertex coordinates (as vec3) as vec4 without any transformation. And the fragmentation shader simply gives out the same color (orange-red).</p>
 </div>
 <div class="sect4">
 <h5 id="_compilieren_und_linken_von_shaderprogrammen">Compiling and linking shader programs</h5>
@@ -996,7 +1043,7 @@ pre.rouge .gs {
 </div>
 </div>
 <div class="paragraph">
-<p>There are several overloaded functions <code>addShaderFromSourceFile()</code> in the class <a href="https://doc.qt.io/qt-5/qopenglshaderprogram.html">QOpenGLShaderProgram</a>, here the variant is used with the acquisition of a file name. The files are referenced in a <code>.qrc</code> resource file and therefore specify via the resource paths <code>:/shaders/...</code>. Important is the indication of the type of shader program, here <code>QOpenGLShader::Vertex</code> and <code>QOpenGLShader::Fragment</code>.</p>
+<p>There are several overloaded functions <code>addShaderFromSourceFile()</code> in the class <a href="https://doc.qt.io/qt-6.8/qopenglshaderprogram.html">QOpenGLShaderProgram</a>, here the variant is used with the acquisition of a file name. The files are referenced in a <code>.qrc</code> resource file and therefore specify via the resource paths <code>:/shaders/...</code>. Important is the indication of the type of shader program, here <code>QOpenGLShader::Vertex</code> and <code>QOpenGLShader::Fragment</code>.</p>
 </div>
 <div class="paragraph">
 <p>Success or error is signaled via the return code. However, the topic of error handling is taken up again in a later tutorial.</p>
@@ -1050,7 +1097,7 @@ pre.rouge .gs {
 <div class="sect3">
 <h4 id="_vertex_buffer_objekte_vbo_und_vertex_array_objekte_vba">1.3.2. Vertex buffer objects (VBOs) and vertex array objects (VAOs)</h4>
 <div class="paragraph">
-<p>After the shader program is ready, we first create a vertex buffer object with the coordinates of the triangle. Then the assignments of the vertex data to attributes are defined. And so that you do not have to make these assignments again and again, you can remember them in a VertexArrayObject (VBA). At first glance, this is all quite complicated, so we do it best with the example.</p>
+<p>After linking the shader program, upload the triangle coordinates to the vertex buffer object (VBO). The vertex array object (VAO) will store how to read those coordinates for the <code>position</code> attribute.</p>
 </div>
 <div class="admonitionblock tip">
 <table>
@@ -1117,7 +1164,7 @@ pre.rouge .gs {
 <p>Here, the pre-set type of use (usagePattern) is used. That is why it is important to always call <code>setUsagePattern()</code> <em>before</em> <code>allocate()</code>.</p>
 </div>
 <div class="paragraph">
-<p>The buffer is now bound and you could now link the Vertex data to the input parameters in the shader program. Since we do not want to do this again every time before drawing, we use a VertexArrayObject (VBA), which ultimately represents something like a container for such links. A VBA can be imagined as a recording of the subsequent linking commands, wherein the respective active vertex buffer and the linked variables are stored collectively. Later on in the actual drawing, you only have to include the VBA, which then plays all recorded links under the hood and thus restores the OpenGL state accordingly.</p>
+<p>Configure the attributes with the VBO and VAO bound. The VAO stores each attribute’s format and its associated buffer. Bind the same VAO again before the next draw.</p>
 </div>
 <div class="paragraph">
 <p>Specifically, this is how it looks like:</p>
@@ -1131,7 +1178,7 @@ pre.rouge .gs {
 	<span class="n">m_vao</span><span class="p">.</span><span class="n">bind</span><span class="p">();</span> <span class="c1">// sets the Vertex Array Object current to the OpenGL context so it monitors attribute assignments</span>
 
 	<span class="c1">// now all following enableAttributeArray(), disableAttributeArray() and setAttributeBuffer() calls are</span>
-	<span class="c1">// "recorded" in the currently bound VBA.</span>
+	<span class="c1">// "recorded" in the currently bound VAO.</span>
 
 	<span class="c1">// Enable attribute array at layout location 0</span>
 	<span class="n">m_program</span><span class="o">-&gt;</span><span class="n">enableAttributeArray</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
@@ -1192,7 +1239,7 @@ pre.rouge .gs {
 </td>
 <td class="content">
 <div class="paragraph">
-<p>The Qt API doesn't feel entirely happily chosen here. Calls such as <code>m_programm-&gt;enableAttributeArray(0)</code> suggest that object properties are actually changed here, actually working with the OpenGL state machine. Accordingly, the order of the calls is important for several commands, although it should not matter which attribute you set first for individually set attributes of an object. Therefore, I explicitly specified the OpenGL commands behind them again in the tutorial at the top.</p>
+<p>The Qt API doesn't feel entirely happily chosen here. Calls such as <code>m_program-&gt;enableAttributeArray(0)</code> suggest that object properties are actually changed here, actually working with the OpenGL state machine. Accordingly, the order of the calls is important for several commands, although it should not matter which attribute you set first for individually set attributes of an object. Therefore, I explicitly specified the OpenGL commands behind them again in the tutorial at the top.</p>
 </div>
 <div class="paragraph">
 <p>It is therefore recommended that you pack the Qt API into your own classes again, and then design a correspondingly snake and error-free API.</p>
@@ -1238,13 +1285,13 @@ pre.rouge .gs {
 </div>
 </div>
 <div class="paragraph">
-<p>The first three <code>glXXX</code> commands are native OpenGL calls, and should actually more or less always appear in this way. The adaptation of the ViewPort (<code>glViewport(...)</code>) is necessary for resize operations, the deletion of the Color Buffer (<code>glClear(...)</code>) also (later other buffers will be deleted in this call). The <a href="https://doc.qt.io/qt-5/qwindow.html#devicePixelRatio">devicePixelRatio()</a> function is interesting for screens with adapted scale (especially for Macs with Retina display).</p>
+<p><a href="https://doc.qt.io/qt-6.8/qwindow.html#devicePixelRatio"><code>QWindow::devicePixelRatio()</code></a> converts the window size from logical to physical pixels when you multiply the width and height by its return value. Pass the pixel dimensions to <code>glViewport()</code>. Then set the background color with <code>glClearColor()</code> and clear the color buffer with <code>glClear(GL_COLOR_BUFFER_BIT)</code>.</p>
 </div>
 <div class="paragraph">
 <p>As long as the background color (clear-color) does not change, this call could also be moved to the initialization.</p>
 </div>
 <div class="paragraph">
-<p>After that comes the interesting part. The shader program is bound (<code>m_programm-&gt;bind()</code>) and then the Vertex <code>m_vao.bind()</code> Array object (VAO bind). The latter ensures that the Vertex buffer object and the attribute assignment are also set in the OpenGL context. This can then be easily drawn, for which a native OpenGL command is used again <code>glDrawArrays(...)</code>.</p>
+<p>Before <code>glDrawArrays()</code>, bind the program with <code>m_program-&gt;bind()</code> and the VAO with <code>m_vao.bind()</code>. The program selects the shaders, and the VAO restores the attribute layout and buffer associations.</p>
 </div>
 <div class="paragraph">
 <p>This part of the program would look like this in native OpenGL code:</p>
@@ -1264,29 +1311,82 @@ pre.rouge .gs {
 <div class="sect3">
 <h4 id="_resourcenfreigabe">1.3.4. Releasing resources</h4>
 <div class="paragraph">
-<p>The clean-up of the reserved resources in the destructor remains.</p>
+<p>The <code>TriangleWindow</code> destructor skips cleanup if no context was created. If <code>makeCurrent(this)</code> succeeds, it destroys the VAO and VBO, deletes the shader program and calls <code>doneCurrent()</code>. If the context cannot be made current, it logs a warning and skips the explicit <code>destroy()</code> calls.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="rouge highlight"><code data-lang="c++"><span class="n">TriangleWindow</span><span class="o">::~</span><span class="n">TriangleWindow</span><span class="p">()</span> <span class="p">{</span>
-	<span class="c1">// resource cleanup</span>
+<pre><code>TriangleWindow::~TriangleWindow() {
+    // Closing before the first render leaves no OpenGL resources to clean up.
+    if (!m_context)
+        return;
 
-	<span class="c1">// since we release resources related to an OpenGL context,</span>
-	<span class="c1">// we make this context current before cleaning up our resources</span>
-	<span class="n">m_context</span><span class="o">-&gt;</span><span class="n">makeCurrent</span><span class="p">(</span><span class="k">this</span><span class="p">);</span>
-
-	<span class="n">m_vao</span><span class="p">.</span><span class="n">destroy</span><span class="p">();</span>
-	<span class="n">m_vertexBufferObject</span><span class="p">.</span><span class="n">destroy</span><span class="p">();</span>
-	<span class="k">delete</span> <span class="n">m_program</span><span class="p">;</span>
-<span class="p">}</span></code></pre>
+    const bool contextIsCurrent = m_context-&gt;makeCurrent(this);
+    if (contextIsCurrent) {
+        m_vao.destroy();
+        m_vertexBufferObject.destroy();
+    }
+    else {
+        qWarning() &lt;&lt; "Failed to make the OpenGL context current during cleanup.";
+    }
+    delete m_program;
+    if (contextIsCurrent)
+        m_context-&gt;doneCurrent();
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="qt6-shader-exercise">GLSL exercise: a uniform and a gradient</h3>
+<div class="paragraph">
+<p>Start from the working <a href="#_tutorial_01_opengl_innerhalb_eines_qwindow">triangle</a>. A vertex shader runs for each processed vertex and writes its clip-space position to <code>gl_Position</code>. A fragment shader runs for each covered fragment and writes its color. Follow the uniforms and input/output sections of <a href="https://learnopengl.com/Getting-started/Shaders">LearnOpenGL: Shaders</a> while making the same data flow work with Qt.</p>
+</div>
+<div class="paragraph">
+<p><strong>1. Send the color from C++.</strong> Replace <code>shaders/uniform_color.frag</code> with the shader below. Its <code>uniform</code> has one value for the whole draw call.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre><code>#version 330 core
+uniform vec4 triangleColor;
+out vec4 FragColor;
+void main() {
+    FragColor = triangleColor;
+}</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Since some resources belong to the OpenGL context of the current window, you should set the OpenGL context "current" beforehand (<code>m_context-&gt;makeCurrent(this);</code>) so that these resources can be released securely.</p>
+<p>Add <code>#include &lt;QVector4D&gt;</code> in <code>TriangleWindow.cpp</code>. In <code>TriangleWindow::render()</code>, insert this immediately after <code>m_program-&gt;bind()</code>. Rebuild and verify that the triangle is uniformly green and the background is still dark blue.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre><code>m_program-&gt;setUniformValue("triangleColor", QVector4D(0.2f, 0.8f, 0.4f, 1.0f));</code></pre>
+</div>
 </div>
 <div class="paragraph">
-<p>This would complete the implementation of <code>TriangleWindow</code>.</p>
+<p><strong>2. Vary brightness across the triangle.</strong> Replace <code>shaders/pass_through.vert</code> with the following code. The vertices at the bottom send 0 and the top vertex sends 1. OpenGL interpolates <code>heightFactor</code> across the triangle.</p>
 </div>
+<div class="listingblock">
+<div class="content">
+<pre><code>#version 330 core
+layout(location = 0) in vec3 position;
+out float heightFactor;
+void main() {
+    gl_Position = vec4(position, 1.0);
+    heightFactor = clamp(position.y + 0.5, 0.0, 1.0);
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In the fragment shader, declare <code>in float heightFactor;</code> above <code>out vec4 FragColor;</code>. The name and type must match the vertex shader’s <code>out</code>. Replace the line inside <code>main()</code> with these two lines. Rebuild and look for the green gradient, darker at the base and brighter at the tip.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre><code>float brightness = mix(0.5, 1.0, heightFactor);
+FragColor = vec4(triangleColor.rgb * brightness, triangleColor.a);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If the shader fails to compile or link, check the program log for the shader stage and line number. The <code>:/shaders/...</code> paths refer to the <code>Tutorial_01.qrc</code> resources, so rebuild after every shader edit. Continue to <a href="#qt6-basic-lighting">Basic Lighting with Qt</a> to pass a position and a normal to the fragment shader using the same mechanism.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1317,6 +1417,96 @@ pre.rouge .gs {
 </div>
 <div class="paragraph">
 <p>That would be a basis on which to build. Interestingly, Qt itself offers a class that is not dissimilar to our OpenGLWindow class. We look at these in <em>Tutorial 02</em>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="qt6-basic-lighting">Basic lighting with Qt 6</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Turn the fixed-color triangle into a lit surface. Build a square out of two triangles and use a point light to see how three components of Phong lighting affect it. This exercise adapts the concepts from <a href="https://learnopengl.com/Lighting/Basic-Lighting">LearnOpenGL: Basic Lighting</a> to Qt, starting with the shader inputs from the <a href="#qt6-shader-exercise">GLSL exercise</a>.</p>
+</div>
+<div class="sect2">
+<h3 id="qt6-lighting-build">Build and compare the four modes</h3>
+<div class="paragraph">
+<p>Open <a href="https://github.com/yaqjav/OpenGLWithQt-Tutorial/blob/qt6/code/Qt6BasicLighting/Qt6BasicLighting.pro"><code>Qt6BasicLighting.pro</code></a> on the <code>qt6</code> branch in Qt Creator. Choose a desktop Qt 6 kit with a C++17 compiler and run it. From a terminal configured for that kit, run <code>qmake &lt;path-to-repo&gt;/code/Qt6BasicLighting/Qt6BasicLighting.pro</code> from an empty build directory, then run <code>mingw32-make</code> with MinGW or <code>make</code> on Linux or macOS.</p>
+</div>
+<div class="paragraph">
+<p>Click the example window to give it keyboard focus. Start with modes 1 to 3, then compare them with mode 4.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<thead><tr><th scope="col">Key</th><th scope="col">Component</th><th scope="col">Expected result</th></tr></thead>
+<tbody>
+<tr><th scope="row"><kbd>1</kbd></th><td>Ambient</td><td>A flat, dim blue square. The same small fraction of the surface color reaches every fragment.</td></tr>
+<tr><th scope="row"><kbd>2</kbd></th><td>Diffuse</td><td>The blue surface is brighter where it faces the light more directly. The effect depends on the light direction and the surface normal.</td></tr>
+<tr><th scope="row"><kbd>3</kbd></th><td>Specular</td><td>A small neutral highlight on an otherwise dark square. Its position also depends on the camera.</td></tr>
+<tr><th scope="row"><kbd>4</kbd></th><td>Combined (default)</td><td>The three terms add together, giving a lit blue surface with a pale highlight.</td></tr>
+</tbody>
+</table>
+<div class="imageblock">
+<div class="content"><img src="./qt6-basic-lighting.png" width="256" height="256" alt="Blue square with a pale highlight on a charcoal background"></div>
+<div class="title">Mode 4 in the offscreen render. The illuminated blue square has a pale highlight above and to the right of its center.</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="qt6-lighting-data">From the vertex buffer to the light calculation</h3>
+<div class="paragraph">
+<p>In <a href="https://github.com/yaqjav/OpenGLWithQt-Tutorial/blob/qt6/code/Qt6BasicLighting/main.cpp"><code>main.cpp</code></a>, <a href="https://doc.qt.io/qt-6.8/qopenglwindow.html"><code>QOpenGLWindow</code></a> makes the context current for <code>initializeGL()</code> and <code>paintGL()</code> and presents the frame. <code>LightingScene::initialize()</code> compiles and links the resource shaders and fills the VBO. Each vertex consists of three floats for position at attribute 0 and three for the normal at attribute 1. The stride (distance between vertices in the buffer) is six floats. The normal <code>(0, 0, 1)</code> is perpendicular to the square, pointing out of its front face.</p>
+</div>
+<div class="paragraph">
+<p>In <a href="https://github.com/yaqjav/OpenGLWithQt-Tutorial/blob/qt6/code/Qt6BasicLighting/shaders/lighting.vert"><code>lighting.vert</code></a>, assign the input position and normal to <code>worldPosition</code> and <code>worldNormal</code>. The square already lies in world space with the identity model matrix. Use <code>mvp</code> for <code>gl_Position</code> so the square appears at the right position on screen. Light and camera positions stay in world space. If you add a model transform later, also transform the normal with its inverse-transpose normal matrix, for example <code>model.normalMatrix()</code> in Qt.</p>
+</div>
+<div class="paragraph">
+<p>Before <code>glDrawArrays()</code>, bind the program and use <a href="https://doc.qt.io/qt-6.8/qopenglshaderprogram.html#setUniformValue"><code>QOpenGLShaderProgram::setUniformValue()</code></a> to send the light’s position, camera position, base color and selected mode. This is the Qt equivalent of looking up GLSL uniforms and calling <code>glUniform*</code> in raw OpenGL.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="qt6-lighting-glsl">Write the fragment shader</h3>
+<div class="paragraph">
+<p><strong>Ambient.</strong> Multiply the base color by <code>0.12</code>. This gives every fragment the same minimum amount of light and stands in for indirect light in this simple model.</p>
+</div>
+<div class="paragraph">
+<p><strong>Diffuse.</strong> Normalize the normal and the vector toward the light. Their dot product is 1 when they point in the same direction and 0 when they are perpendicular. Clamp negative values to 0 so a light behind the surface contributes nothing to this term.</p>
+</div>
+<div class="paragraph">
+<p><strong>Specular.</strong> Reflect the incoming light vector <code>-towardLight</code> about the normal. Compare the reflected direction to the direction toward the camera. A larger <code>shininess</code> makes the highlight narrower. A white light produces a neutral specular term that is added separately from the blue surface color.</p>
+</div>
+<div class="paragraph">
+<p>These are the relevant lines from <a href="https://github.com/yaqjav/OpenGLWithQt-Tutorial/blob/qt6/code/Qt6BasicLighting/shaders/lighting.frag"><code>lighting.frag</code></a>. The rest of the shader chooses which term to show and writes it to <code>fragmentColor</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre><code>const float shininess = 32.0;
+vec3 surfaceNormal = normalize(worldNormal);
+vec3 towardLight = normalize(lightPosition - worldPosition);
+vec3 towardCamera = normalize(cameraPosition - worldPosition);
+
+vec3 ambient = 0.12 * baseColor;
+float incidence = max(dot(surfaceNormal, towardLight), 0.0);
+vec3 diffuse = 0.70 * incidence * baseColor;
+
+vec3 reflectedLight = reflect(-towardLight, surfaceNormal);
+float highlight = 0.0;
+if (incidence &gt; 0.0) {
+    highlight = pow(max(dot(reflectedLight, towardCamera), 0.0), shininess);
+}
+vec3 specular = vec3(0.38 * highlight);
+
+vec3 color = ambient + diffuse + specular;</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="qt6-lighting-experiments">Change one thing at a time</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li><p>Change the X coordinate of <code>lightPosition</code> from <code>0.25f</code> to <code>-0.75f</code> in <code>LightingScene::draw()</code>. Rebuild and compare modes 1 and 2. Ambient should stay the same and the brighter part of the diffuse mode should shift left.</p></li>
+<li><p>Restore the light position and set <code>shininess</code> to <code>8.0</code> in <code>lighting.frag</code>. Rebuild and switch to mode 3. The reflection should be wider. Restore <code>32.0</code> before running the baseline check.</p></li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Verify the unchanged example from the terminal with <code>.\release\Qt6BasicLighting.exe --self-test</code> in a MinGW build directory. Use <code>--self-test</code> as a program argument in Qt Creator on other kits. The test renders all four modes into a framebuffer, checks their colors and exits without opening a visible window. It passed on Windows with Qt 6.12 and MinGW. The visible-window controls and other platforms have yet to be verified.</p>
 </div>
 </div>
 </div>

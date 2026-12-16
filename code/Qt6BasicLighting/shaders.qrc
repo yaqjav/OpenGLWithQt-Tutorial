@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>shaders/lighting.vert</file>
+        <file>shaders/lighting.frag</file>
+    </qresource>
+</RCC>

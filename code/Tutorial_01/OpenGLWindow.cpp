@@ -13,6 +13,7 @@ Source code is based on Qt Example OpenGLWindow, but has been simplified a lot.
 
 #include "OpenGLWindow.h"
 
+#include <QDebug>
 #include <QEvent>
 #include <QOpenGLContext>
 
@@ -51,18 +52,26 @@ void OpenGLWindow::renderNow() {
 	if (!isExposed())
 		return;
 
-	bool needsInitialize = false;
-
-	// initialize on first call
-	if (m_context == nullptr) {
+	const bool needsInitialize = m_context == nullptr;
+	if (needsInitialize) {
 		m_context = new QOpenGLContext(this);
 		m_context->setFormat(requestedFormat());
-		m_context->create();
-
-		needsInitialize = true;
+		if (!m_context->create()) {
+			qWarning() << "Failed to create an OpenGL context.";
+			delete m_context;
+			m_context = nullptr;
+			return;
+		}
 	}
 
-	m_context->makeCurrent(this);
+	if (!m_context->makeCurrent(this)) {
+		qWarning() << "Failed to make the OpenGL context current.";
+		if (needsInitialize) {
+			delete m_context;
+			m_context = nullptr;
+		}
+		return;
+	}
 
 	if (needsInitialize) {
 		initializeOpenGLFunctions();
