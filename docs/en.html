@@ -529,10 +529,16 @@ pre.rouge .gs {
 </td>
 <td class="content">
 <div class="paragraph">
-<p>Source code for this tutorial is in the github repo: <a href="https://github.com/ghorwin/OpenGLWithQt-Tutorial/tree/master/code/Tutorial_01">Tutorial_01</a></p>
+<p>Get the <a href="https://github.com/yaqjav/OpenGLWithQt-Tutorial/tree/qt6/code/Tutorial_01">Tutorial 01 source from the <code>qt6</code> branch</a>.</p>
 </div>
 <div class="paragraph">
-<p>Open the <code>.pro</code> file in Qt Creator and build the project.</p>
+<p>Open <code>Tutorial_01.pro</code> in Qt Creator, select a desktop Qt 6 kit with a C++17 compiler, then build and run. From a terminal configured for that kit, run <code>qmake</code> with the path to <code>Tutorial_01.pro</code> from an empty build directory, then run <code>mingw32-make</code> on Windows with MinGW or <code>make</code> on Linux and macOS.</p>
+</div>
+<div class="paragraph">
+<p>The qmake project links the <code>opengl</code> module. It provides classes such as <code>QOpenGLVertexArrayObject</code> and <code>QOpenGLShaderProgram</code> in Qt 6. See <a href="https://doc.qt.io/qt-6.8/opengl-changes-qt6.html">Changes to Qt OpenGL</a> if a copy of the old project fails to find those headers.</p>
+</div>
+<div class="paragraph">
+<p>With a driver that supports desktop OpenGL 3.3 core, the example draws an orange-red triangle on a dark blue background.</p>
 </div>
 </td>
 </tr>

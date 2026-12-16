@@ -11,7 +11,7 @@ License    : BSD License,
 
 #include "TriangleWindow.h"
 
-#include <QApplication>
+#include <QGuiApplication>
 #include <QSurfaceFormat>
 
 int main(int argc, char **argv) {

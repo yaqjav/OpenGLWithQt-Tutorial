@@ -15,7 +15,8 @@ Supported platforms and OpenGL version was checked against the Qt 6.8 reference,
 - [ ] [Getting started](docs/en.html#_grundlagen)
 
 ## 1. Tutorial 01: OpenGL in a QWindow
-- [ ] [Chapter opening](docs/en.html#_tutorial_01_opengl_innerhalb_eines_qwindow)
+- [x] [Chapter opening](docs/en.html#_tutorial_01_opengl_innerhalb_eines_qwindow)
+  Tutorial 01 opening (EN and PL): built the qmake project with Qt 6.12.0 and MinGW on Windows. An offscreen framebuffer check with the example’s rendering code verified OpenGL 3.3 core and sampled the expected triangle and background colors.
 - [ ] [1.1. A closer look at QWindow](docs/en.html#_qwidget_n%C3%A4her_betrachtet)
 - [ ] [1.2. A common base class for OpenGL rendering windows](docs/en.html#_allgemeing%C3%BCltige_basisklasse_f%C3%BCr_opengl_render_fenster)
 - [ ] [1.2.1. Initializing the OpenGL window](docs/en.html#_initialisierung_des_opengl_fensters)
