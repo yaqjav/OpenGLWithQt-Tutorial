@@ -8,7 +8,7 @@ asciidoctor-pdf -a pdf-theme=pdf-theme.yml -r ./rouge_theme.rb -r asciidoctor-ma
 
 echo '*** Copying files to ../docs directory'
 
-mv OpenGLQtTutorial.html ../docs/index.html
+mv OpenGLQtTutorial.html ../docs/de.html
 mv OpenGLQtTutorial.pdf ../docs
 
 cp images/* ../docs/images

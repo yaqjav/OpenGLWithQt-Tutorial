@@ -1,3 +1,9 @@
+> **PL** · Polskie i angielskie tłumaczenie poradnika *OpenGL + Qt Tutorial* autorstwa Andreasa Nicolaia. [Czytaj po polsku](https://yaqjav.github.io/OpenGLWithQt-Tutorial/pl.html)
+>
+> **EN** · Polish and English translations of Andreas Nicolai’s *OpenGL + Qt Tutorial*. [Read in English](https://yaqjav.github.io/OpenGLWithQt-Tutorial/en.html)
+>
+> [GitHub Pages](https://yaqjav.github.io/OpenGLWithQt-Tutorial/) · [Oryginał / German original](https://ghorwin.github.io/OpenGLWithQt-Tutorial/) · [BSD 3-Clause](LICENSE)
+
 # OpenGL + Qt Tutorial
 A tutorial to use OpenGL within Qt Widgets applications. A comprehensive discussion of many Qt Wrapper and convenience classes and functions to assist with OpenGL development. Includes discussion of best-practice approaches for many topics, including  input handling and battery-efficient render-on-demand.
 
@@ -29,7 +35,7 @@ Tutorial discusses modern OpenGL approach with shader programs and vertex buffer
 
 ## Writing and generating the docs
 
-Uses Asciidoctor. Go to directory `text` and run `build.sh`.
+Uses Asciidoctor. Go to directory `text` and run `build.sh` to regenerate the German HTML (`docs/de.html`) and PDF. The Polish and English editions are stored as `docs/pl.html` and `docs/en.html`.
 
 
 
