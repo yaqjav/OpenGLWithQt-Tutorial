@@ -460,13 +460,19 @@ pre.rouge .gs {
 <div class="sect2">
 <h3 id="_plattformunterstützung_und_opengl_version">Obsługiwane platformy i wersja OpenGL</h3>
 <div class="paragraph">
-<p>Przykłady dotyczą aplikacji Qt Widgets na <em>Linuksa</em>, <em>Windows</em> i <em>macOS</em>. Poradnik pomija OpenGL ES, czyli odmianę dla systemów wbudowanych. Główne zasady można zastosować również tam.</p>
+<p>Poradnik dotyczy desktopowego OpenGL na <em>Linuksie</em>, <em>Windowsie</em> i <em>macOS</em>. Opis API opiera się na dokumentacji Qt 6.8. <a href="https://doc.qt.io/qt-6.8/supported-platforms.html#desktop-platforms">Tabela obsługiwanych platform Qt 6.8</a> podaje, które zestawy systemu, kompilatora i architektury są wspierane. Do uruchomienia przykładu potrzebna jest też implementacja OpenGL udostępniająca funkcje, z których korzysta jego kod.</p>
 </div>
 <div class="paragraph">
-<p>Ze względu na obsługę macOS przykłady celują w OpenGL 3.3. Sposób osadzania OpenGL w aplikacji Qt Widgets w zasadzie nie zależy od wersji OpenGL.</p>
+<p>Kod przykładów żąda <strong>desktopowego OpenGL 3.3 w profilu core</strong> za pomocą <a href="https://doc.qt.io/qt-6.8/qsurfaceformat.html"><code>QSurfaceFormat</code></a>. Na przykład <a href="https://github.com/yaqjav/OpenGLWithQt-Tutorial/blob/qt6/code/Tutorial_01/main.cpp#L20-L28">Tutorial 01</a> i <a href="https://github.com/yaqjav/OpenGLWithQt-Tutorial/blob/qt6/code/Tutorial_03/TestDialog.cpp#L28-L35">Tutorial 03</a> wybierają typ <code>OpenGL</code>, wywołują <code>setVersion(3, 3)</code> i ustawiają <code>CoreProfile</code>. Wersja i profil opisują żądany kontekst graficzny. Po jego utworzeniu sprawdź za pomocą <a href="https://doc.qt.io/qt-6.8/qopenglcontext.html#format"><code>QOpenGLContext::format()</code></a>, jaki kontekst faktycznie udostępnił system.</p>
 </div>
 <div class="paragraph">
-<p>Do budowania przykładów służy qmake. Osobny rozdział pokazuje budowanie przez <em>CMake</em> i <em>dystrybucję aplikacji OpenGL</em>.</p>
+<p>W <strong>Windowsie</strong> Qt 6 korzysta z desktopowego OpenGL przez WGL i nie zawiera już ANGLE. Użyj sterownika graficznego obsługującego OpenGL 3.3 w profilu core. Wydania Qt, które ładują OpenGL w czasie działania, mogą też użyć implementacji programowej, takiej jak Mesa llvmpipe. W obu przypadkach sprawdź parametry utworzonego kontekstu. Zobacz <a href="https://doc.qt.io/qt-6.8/windows-graphics.html#dynamically-loading-opengl">Akceleracja grafiki w Qt dla Windows</a>.</p>
+</div>
+<div class="paragraph">
+<p>Na <strong>macOS</strong> <a href="https://doc.qt.io/qt-6.8/macos.html#supported-configurations">Qt 6.8 obsługuje uruchamianie od macOS 12, a do kompilacji wymaga co najmniej Xcode 15 z SDK macOS 14</a>. Apple <a href="https://developer.apple.com/documentation/appkit/nsopenglprofileversion4_1core?language=objc">oznaczyło OpenGL jako przestarzałe</a>. Aby korzystać z nowszych funkcji OpenGL, wybierz <a href="https://doc.qt.io/qt-6.8/qabstractopenglfunctions.html#details">profil core</a>. Jeśli używasz <code>QOpenGLWidget</code> z tym profilem na macOS, wywołaj <a href="https://doc.qt.io/qt-6.8/qsurfaceformat.html#setDefaultFormat"><code>QSurfaceFormat::setDefaultFormat()</code></a> przed utworzeniem <code>QApplication</code>, żeby Qt mogło współdzielić zasoby graficzne między kontekstami. Zobacz <a href="https://doc.qt.io/qt-6.8/qopenglwidget.html#details">dokumentację <code>QOpenGLWidget</code></a>.</p>
+</div>
+<div class="paragraph">
+<p>Repozytorium nadal zawiera projekty qmake w plikach <code>.pro</code> oraz pliki CMake dla części przykładów, które odwołują się do Qt 5. Aktualizacja instrukcji budowania dla Qt 6 należy do osobnego etapu migracji <a href="#_tutorial_xx_cmake_als_buildsystem_für_qt_und_opengl_und_deployment_von_qtopengl_anwendungen">rozdziału o CMake i dystrybucji aplikacji</a>.</p>
 </div>
 </div>
 <div class="sect2">
