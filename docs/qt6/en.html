@@ -460,13 +460,19 @@ pre.rouge .gs {
 <div class="sect2">
 <h3 id="_plattformunterstützung_und_opengl_version">Supported platforms and OpenGL version</h3>
 <div class="paragraph">
-<p>The examples target desktop Qt Widgets applications on <em>Linux</em>, <em>Windows</em> and <em>macOS</em>. The guide leaves out OpenGL ES, the edition for embedded systems. The main principles should carry over.</p>
+<p>This guide covers desktop OpenGL on <em>Linux</em>, <em>Windows</em> and <em>macOS</em>, using the Qt 6.8 documentation as the API reference. Check the <a href="https://doc.qt.io/qt-6.8/supported-platforms.html#desktop-platforms">Qt 6.8 desktop support matrix</a> for supported operating system, compiler and architecture combinations. Running an example also requires an OpenGL implementation that provides the features it uses.</p>
 </div>
 <div class="paragraph">
-<p>The examples target OpenGL 3.3 for macOS compatibility. The way OpenGL is embedded in a Qt Widgets application is largely independent of the OpenGL version.</p>
+<p>The example sources request <strong>desktop OpenGL 3.3 core</strong> through <a href="https://doc.qt.io/qt-6.8/qsurfaceformat.html"><code>QSurfaceFormat</code></a>. For instance, <a href="https://github.com/yaqjav/OpenGLWithQt-Tutorial/blob/qt6/code/Tutorial_01/main.cpp#L20-L28">Tutorial 01</a> and <a href="https://github.com/yaqjav/OpenGLWithQt-Tutorial/blob/qt6/code/Tutorial_03/TestDialog.cpp#L28-L35">Tutorial 03</a> set the renderable type to <code>OpenGL</code>, call <code>setVersion(3, 3)</code> and select <code>CoreProfile</code>. The version and profile describe the requested graphics context. After creation, use <a href="https://doc.qt.io/qt-6.8/qopenglcontext.html#format"><code>QOpenGLContext::format()</code></a> to check what the system actually provided.</p>
 </div>
 <div class="paragraph">
-<p>The examples use qmake. A separate chapter covers <em>building with CMake</em> and <em>deploying OpenGL applications</em>.</p>
+<p>On <strong>Windows</strong>, Qt 6 uses desktop OpenGL through WGL and no longer ships ANGLE. Use a graphics driver that provides OpenGL 3.3 core. Qt builds that load OpenGL dynamically can also use a software implementation such as Mesa llvmpipe. Check the resulting context in either case. See <a href="https://doc.qt.io/qt-6.8/windows-graphics.html#dynamically-loading-opengl">Qt for Windows: Graphics Acceleration</a>.</p>
+</div>
+<div class="paragraph">
+<p>On <strong>macOS</strong>, <a href="https://doc.qt.io/qt-6.8/macos.html#supported-configurations">Qt 6.8 targets macOS 12 or later and requires Xcode 15 or later with at least the macOS 14 SDK to build</a>. Apple has <a href="https://developer.apple.com/documentation/appkit/nsopenglprofileversion4_1core?language=objc">deprecated OpenGL</a>. Request a <a href="https://doc.qt.io/qt-6.8/qabstractopenglfunctions.html#details">core profile</a> for modern OpenGL features. When using <code>QOpenGLWidget</code> with a core profile on macOS, call <a href="https://doc.qt.io/qt-6.8/qsurfaceformat.html#setDefaultFormat"><code>QSurfaceFormat::setDefaultFormat()</code></a> before constructing <code>QApplication</code> so Qt can share graphics resources between contexts. See the <a href="https://doc.qt.io/qt-6.8/qopenglwidget.html#details"><code>QOpenGLWidget</code> documentation</a>.</p>
+</div>
+<div class="paragraph">
+<p>The repository still includes the existing qmake <code>.pro</code> projects and CMake files for some tutorials that reference Qt 5. Updating the build instructions for Qt 6 is part of the separate <a href="#_tutorial_xx_cmake_als_buildsystem_für_qt_und_opengl_und_deployment_von_qtopengl_anwendungen">CMake and deployment chapter</a> migration.</p>
 </div>
 </div>
 <div class="sect2">
@@ -523,10 +529,16 @@ pre.rouge .gs {
 </td>
 <td class="content">
 <div class="paragraph">
-<p>Source code for this tutorial is in the github repo: <a href="https://github.com/ghorwin/OpenGLWithQt-Tutorial/tree/master/code/Tutorial_01">Tutorial_01</a></p>
+<p>Get the <a href="https://github.com/yaqjav/OpenGLWithQt-Tutorial/tree/qt6/code/Tutorial_01">Tutorial 01 source from the <code>qt6</code> branch</a>.</p>
 </div>
 <div class="paragraph">
-<p>Open the <code>.pro</code> file in Qt Creator and build the project.</p>
+<p>Open <code>Tutorial_01.pro</code> in Qt Creator, select a desktop Qt 6 kit with a C++17 compiler, then build and run. From a terminal configured for that kit, run <code>qmake</code> with the path to <code>Tutorial_01.pro</code> from an empty build directory, then run <code>mingw32-make</code> on Windows with MinGW or <code>make</code> on Linux and macOS.</p>
+</div>
+<div class="paragraph">
+<p>The qmake project links the <code>opengl</code> module. It provides classes such as <code>QOpenGLVertexArrayObject</code> and <code>QOpenGLShaderProgram</code> in Qt 6. See <a href="https://doc.qt.io/qt-6.8/opengl-changes-qt6.html">Changes to Qt OpenGL</a> if a copy of the old project fails to find those headers.</p>
+</div>
+<div class="paragraph">
+<p>With a driver that supports desktop OpenGL 3.3 core, the example draws an orange-red triangle on a dark blue background.</p>
 </div>
 </td>
 </tr>

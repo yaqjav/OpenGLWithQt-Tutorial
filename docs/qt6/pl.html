@@ -529,10 +529,16 @@ pre.rouge .gs {
 </td>
 <td class="content">
 <div class="paragraph">
-<p>Kod źródłowy dla tego samouczka znajduje się w repo GitHub: <a href="https://github.com/ghorwin/OpenGLWithQt-Tutorial/tree/master/code/Tutorial_01">Tutorial_01</a></p>
+<p>Pobierz <a href="https://github.com/yaqjav/OpenGLWithQt-Tutorial/tree/qt6/code/Tutorial_01">kod Poradnika 01 z gałęzi <code>qt6</code></a>.</p>
 </div>
 <div class="paragraph">
-<p>Otwórz plik <code>.pro</code> w Qt Creatorze i skompiluj projekt.</p>
+<p>Otwórz <code>Tutorial_01.pro</code> w Qt Creatorze, wybierz zestaw Qt 6 dla aplikacji desktopowych z kompilatorem obsługującym C++17, a potem zbuduj i uruchom projekt. Jeśli korzystasz z terminala skonfigurowanego dla tego zestawu, przejdź do pustego katalogu budowania, uruchom <code>qmake</code> ze ścieżką do <code>Tutorial_01.pro</code>, a potem <code>mingw32-make</code> w Windowsie z MinGW lub <code>make</code> na Linuksie i macOS.</p>
+</div>
+<div class="paragraph">
+<p>Projekt qmake korzysta z modułu <code>opengl</code>. W Qt 6 znajdują się w nim m.in. <code>QOpenGLVertexArrayObject</code> i <code>QOpenGLShaderProgram</code>. Jeśli w starszej kopii projektu kompilator nie znajduje tych nagłówków, zajrzyj do <a href="https://doc.qt.io/qt-6.8/opengl-changes-qt6.html">opisu zmian w Qt OpenGL</a>.</p>
+</div>
+<div class="paragraph">
+<p>Jeśli sterownik obsługuje desktopowe OpenGL 3.3 w profilu core, przykład rysuje czerwono-pomarańczowy trójkąt na ciemnoniebieskim tle.</p>
 </div>
 </td>
 </tr>
