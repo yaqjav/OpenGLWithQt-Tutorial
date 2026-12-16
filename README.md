@@ -4,6 +4,8 @@
 >
 > [GitHub Pages](https://yaqjav.github.io/OpenGLWithQt-Tutorial/) · [Oryginał / German original](https://ghorwin.github.io/OpenGLWithQt-Tutorial/) · [BSD 3-Clause](LICENSE)
 
+> **Qt 6 preview** · The English port is in progress. See the [section-by-section migration checklist](QT6-MIGRATION.md).
+
 # OpenGL + Qt Tutorial
 A tutorial to use OpenGL within Qt Widgets applications. A comprehensive discussion of many Qt Wrapper and convenience classes and functions to assist with OpenGL development. Includes discussion of best-practice approaches for many topics, including  input handling and battery-efficient render-on-demand.
 
