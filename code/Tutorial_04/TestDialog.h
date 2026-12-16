@@ -13,6 +13,7 @@ License    : BSD License,
 #define TESTDIALOG_H
 
 #include <QDialog>
+#include <QRandomGenerator>
 
 class RectangleWindow;
 
@@ -28,6 +29,7 @@ private slots:
 
 private:
 	RectangleWindow * m_rectangleWindow;
+	QRandomGenerator m_random{428};
 };
 
 #endif // TESTDIALOG_H

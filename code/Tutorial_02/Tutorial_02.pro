@@ -4,7 +4,7 @@
 #
 #------------------------------------------------------------------
 
-QT       += core gui widgets
+QT       += core gui opengl
 
 TARGET = Tutorial_02
 TEMPLATE = app
@@ -20,7 +20,7 @@ DEFINES += QT_DEPRECATED_WARNINGS
 # You can also select to disable deprecated APIs only up to a certain version of Qt.
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
-CONFIG += c++11
+CONFIG += c++17
 
 SOURCES += \
 		RectangleWindow.cpp \
@@ -28,10 +28,6 @@ SOURCES += \
 
 HEADERS += \
 	RectangleWindow.h
-
-win32 {
-	LIBS += -lopengl32
-}
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin

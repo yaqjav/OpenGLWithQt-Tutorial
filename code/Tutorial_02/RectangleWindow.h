@@ -14,6 +14,7 @@ License    : BSD License,
 
 #include <QOpenGLVertexArrayObject>
 #include <QOpenGLBuffer>
+#include <QOpenGLFunctions>
 #include <QOpenGLShaderProgram>
 #include <QOpenGLWindow>
 
@@ -21,7 +22,7 @@ License    : BSD License,
 	We derive from our QOpenGLWindow base class and implement the
 	virtual initializeGL() and paintGL() functions.
 */
-class RectangleWindow : public QOpenGLWindow {
+class RectangleWindow : public QOpenGLWindow, protected QOpenGLFunctions {
 public:
 	RectangleWindow();
 	virtual ~RectangleWindow() Q_DECL_OVERRIDE;
@@ -34,7 +35,7 @@ private:
 	QOpenGLVertexArrayObject	m_vao;
 	// Vertex buffer (positions and colors, interleaved storage mode).
 	QOpenGLBuffer				m_vertexBufferObject;
-	// Index buffer to draw two rectangles
+	// Index buffer to draw the two triangles.
 	QOpenGLBuffer				m_indexBufferObject;
 
 	// Holds the compiled shader programs.

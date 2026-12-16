@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>shaders/transforms.vert</file>
+        <file>shaders/transforms.frag</file>
+    </qresource>
+</RCC>

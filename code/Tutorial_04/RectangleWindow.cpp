@@ -12,6 +12,11 @@ License    : BSD License,
 #include "RectangleWindow.h"
 
 #include <QDebug>
+#include <QOpenGLContext>
+
+namespace {
+constexpr unsigned int animationFrames = 120;
+}
 
 RectangleWindow::RectangleWindow(QWidget * parent) :
 	QOpenGLWidget(parent),
@@ -20,32 +25,35 @@ RectangleWindow::RectangleWindow(QWidget * parent) :
 							QColor("#0eeed1"),
 							QColor("#068918") },
 	m_program(nullptr),
-	m_frameCount(5000)
+	m_frameCount(animationFrames)
 {
 	setMinimumSize(600,400);
 }
 
 
 RectangleWindow::~RectangleWindow() {
-	// resource cleanup
+	cleanup();
+}
 
-	// since we release resources related to an OpenGL context,
-	// we make this context current before cleaning up our resources
+
+void RectangleWindow::cleanup() {
+	if (!context())
+		return;
+
+	disconnect(context(), &QOpenGLContext::aboutToBeDestroyed, this, &RectangleWindow::cleanup);
 	makeCurrent();
-
-	// resource cleanup
 	m_vao.destroy();
 	m_vertexBufferObject.destroy();
 	m_indexBufferObject.destroy();
 	delete m_program;
+	m_program = nullptr;
+	doneCurrent();
 }
 
 
 void RectangleWindow::initializeGL() {
 	initializeOpenGLFunctions();
-
-	// this function is called once, when the window is first shown, i.e. when
-	// the the window content is first rendered
+	connect(context(), &QOpenGLContext::aboutToBeDestroyed, this, &RectangleWindow::cleanup);
 
 	// build and compile our shader program
 	// ------------------------------------
@@ -93,7 +101,7 @@ void RectangleWindow::initializeGL() {
 	// create a new buffer for the vertices and colors, interleaved storage
 	m_vertexBufferObject = QOpenGLBuffer(QOpenGLBuffer::VertexBuffer);
 	m_vertexBufferObject.create();
-	m_vertexBufferObject.setUsagePattern(QOpenGLBuffer::StaticDraw);
+	m_vertexBufferObject.setUsagePattern(QOpenGLBuffer::DynamicDraw);
 	m_vertexBufferObject.bind();
 	// now copy buffer data over: first argument pointer to data, second argument: size in bytes
 	m_vertexBufferObject.allocate(m_vertexBufferData.data(), m_vertexBufferData.size()*sizeof(float) );
@@ -103,7 +111,7 @@ void RectangleWindow::initializeGL() {
 	m_vao.create();
 	m_vao.bind();
 
-	unsigned int indices[] = {  // note that we start from 0!
+	const GLuint indices[] = {
 		0, 1, 3,   // first triangle
 		1, 2, 3    // second triangle
 	};
@@ -126,6 +134,10 @@ void RectangleWindow::initializeGL() {
 	m_program->enableAttributeArray(1);
 	int colorOffset = 3*sizeof(float);
 	m_program->setAttributeBuffer(1, GL_FLOAT, colorOffset, 3, stride);
+
+	m_vao.release();
+	m_vertexBufferObject.release();
+	m_colorsDirty = false;
 }
 
 
@@ -134,15 +146,25 @@ void RectangleWindow::paintGL() {
 	glClearColor(0.1f, 0.1f, 0.2f, 1.0f);
 	glClear(GL_COLOR_BUFFER_BIT);
 
-	// use our shader program
-	m_program->bind();
-	// bind the vertex array object, which in turn binds the vertex buffer object and
-	// sets the attribute buffer in the OpenGL context
-	m_vao.bind();
-	// For old Intel drivers you may need to explicitely re-bind the index buffer, because
-	// these drivers do not remember the binding-state of the index/element-buffer in the VAO
-	//	m_indexBufferObject.bind();
+	if (!m_program || !m_program->bind())
+		return;
 
+	if (m_colorsDirty && m_vertexBufferObject.bind()) {
+		float *buf = m_vertexBufferData.data();
+		for (const QColor &color : m_vertexColors) {
+			buf[3] = color.redF();
+			buf[4] = color.greenF();
+			buf[5] = color.blueF();
+			buf += 6;
+		}
+		m_vertexBufferObject.write(0, m_vertexBufferData.data(),
+								   int(m_vertexBufferData.size() * sizeof(float)));
+		m_vertexBufferObject.release();
+		m_colorsDirty = false;
+	}
+
+	// Restore both vertex attribute configurations and the EBO binding.
+	m_vao.bind();
 	// now draw the two triangles via index drawing
 	// - GL_TRIANGLES - draw individual triangles via elements
 	glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
@@ -154,26 +176,7 @@ void RectangleWindow::paintGL() {
 
 
 void RectangleWindow::updateScene() {
-	// for now we only update colors
-
-	// first update our vertex buffer memory, but only those locations that are actually changed
-	float * buf = m_vertexBufferData.data();
-	for (int v=0; v<4; ++v, buf += 6) {
-		// colors
-		buf[3] = m_vertexColors[v].redF();
-		buf[4] = m_vertexColors[v].greenF();
-		buf[5] = m_vertexColors[v].blueF();
-	}
-
-	// make this OpenGL context current
-	makeCurrent();
-
-	// bind the vertex buffer
-	m_vertexBufferObject.bind();
-	// now copy buffer data over: first argument pointer to data, second argument: size in bytes
-	m_vertexBufferObject.allocate(m_vertexBufferData.data(), m_vertexBufferData.size()*sizeof(float) );
-
-	// and request an update
+	m_colorsDirty = true;
 	update();
 }
 
@@ -191,19 +194,16 @@ void RectangleWindow::animateColorsTo(const std::vector<QColor> & toColors) {
 
 
 void RectangleWindow::animate() {
-	const unsigned int FRAMECOUNT = 120;
-	// if already at framecount end, stop
-	if (++m_frameCount > FRAMECOUNT)
-		return; // this will also stop the frame rendering
+	if (m_frameCount >= animationFrames)
+		return;
 
-	// update the colors
-	double alpha = double(m_frameCount)/FRAMECOUNT;
+	const float alpha = float(++m_frameCount) / animationFrames;
 
 	// linear blending in HSV space will probably look "interesting", but it's simple
 	for (unsigned int i=0; i<m_vertexColors.size(); ++i) {
-		double fromH, fromS, fromV;
+		float fromH, fromS, fromV;
 		m_fromColors[i].getHsvF(&fromH, &fromS, &fromV);
-		double toH, toS, toV;
+		float toH, toS, toV;
 		m_toColors[i].getHsvF(&toH, &toS, &toV);
 
 		m_vertexColors[i] = QColor::fromHsvF(toH*alpha + fromH*(1-alpha),

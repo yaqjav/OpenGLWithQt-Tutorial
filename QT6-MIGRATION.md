@@ -9,13 +9,15 @@ Each checkbox is one task. Keep API identifiers unchanged in both languages. For
 - [x] [Creating a window and Hello Window](docs/en.html#qt6-learning-path): configure a Qt OpenGL surface and context, initialize access to OpenGL functions, and let Qt deliver paint events.
 - [x] [Hello Triangle](docs/en.html#_tutorial_01_opengl_innerhalb_eines_qwindow): upload and describe vertex data, use the shader program, and draw a frame. Windows, Qt 6.12.0 and MinGW. The framebuffer showed the expected triangle and background colors.
 - [x] [Shaders](docs/en.html#qt6-shader-exercise): edit the fragment shader, set a uniform from Qt, and interpolate a vertex output. Built and verified all three changes using pixel checks on the same Windows kit.
+- [x] [Hello Triangle: indexed drawing](docs/en.html#_element_indexpuffer): the four-vertex EBO and six-vertex versions of Tutorial 02 rendered identical 512 × 512 images on Windows.
+- [x] [Textures](docs/en.html#qt6-textures): build the sampler and texture-coordinate exercise with `QOpenGLTexture`. Exact pixel checks passed for both UV orientations. A separate run verified the effect of linear filtering.
+- [x] [Transformations and coordinate systems](docs/en.html#qt6-transforms): pass the model, view and projection matrices to GLSL. Windows framebuffer tests checked translation, rotation, depth testing and clipping against the near plane.
 - [x] [Basic Lighting](docs/en.html#qt6-basic-lighting): render ambient, diffuse, specular and their sum. The example compiled and its four-mode framebuffer self-test passed with Qt 6.12.0 and MinGW on Windows.
-- [ ] Check the actual windows, frame presentation and lighting controls on the Windows desktop.
-- [ ] [Hello Triangle: indexed drawing](https://learnopengl.com/Getting-started/Hello-Triangle): carry the EBO exercise into Tutorial 02.
-- [ ] [Textures](https://learnopengl.com/Getting-started/Textures): build the sampler and texture-coordinate exercise with `QOpenGLTexture`.
-- [ ] [Transformations](https://learnopengl.com/Getting-started/Transformations): pass a transformation to GLSL with `QMatrix4x4`.
-- [ ] [Coordinate Systems](https://learnopengl.com/Getting-started/Coordinate-Systems): demonstrate model, view and projection transforms and depth testing.
-- [ ] [Camera](https://learnopengl.com/Getting-started/Camera): use the Qt event loop and input events to control the view.
+- [x] [Embed OpenGL in a Qt Widgets window](docs/en.html#_tutorial_04_verwendung_des_qopenglwidget): a hidden `QOpenGLWidget` returned the expected gradient and updated its framebuffer when the two button signals were triggered.
+- [x] [Orbital Courier](docs/en.html#qt6-orbital-courier): build the original capstone using Qt Widgets, a Phong shader, two cameras and an independent movement and collision simulation. The Qt 6.12.0/MinGW self-test checked synthetic key events, game states and three real OpenGL frames.
+- [x] [Package the Windows build](docs/en.html#qt6-courier-package): `windeployqt` assembled the capstone package, and its self-test passed with Qt and MinGW removed from `PATH` on the build computer.
+- [ ] Check the visible windows, frame presentation and physical keyboard controls on the Windows desktop. Repeat the project and packaging checks on a second PC.
+- [x] [Camera](docs/en.html#qt6-courier-camera-code): compare an overview and a player-follow camera, and use Qt events to switch between them. The follow view was verified in the capstone framebuffer test.
 - [ ] [Colors](https://learnopengl.com/Lighting/Colors): add the separate light-color exercise and visualize the light source.
 - [ ] [Materials](https://learnopengl.com/Lighting/Materials): expose strengths and shininess as material properties.
 - [ ] [Lighting maps](https://learnopengl.com/Lighting/Lighting-maps): add diffuse and specular maps with Qt textures.
@@ -47,19 +49,19 @@ Supported platforms and OpenGL version was checked against the Qt 6.8 reference,
 - [ ] [1.4. The main program](docs/en.html#_das_hauptprogramm)
 
 ## 2. Tutorial 02: An alternative: the QOpenGLWindow class
-- [ ] [Chapter opening](docs/en.html#_tutorial_02_alternative_die_klasse_qopenglwindow)
-- [ ] [2.1. Using the class](docs/en.html#_verwendung_der_klasse)
-- [ ] [2.2. The QOpenGLWindow implementation](docs/en.html#_die_implementierung_der_klasse_qopenglwindow)
-- [ ] [2.2.1. Constructor](docs/en.html#_constructor)
-- [ ] [2.2.2. Event handlers](docs/en.html#_ereignisbehandlungsroutinen)
-- [ ] [2.2.3. Initialization](docs/en.html#_initialisierung)
-- [ ] [2.3. Drawing with an index buffer](docs/en.html#_zeichnen_mit_index_elementpuffern)
+- [x] [Chapter opening](docs/en.html#_tutorial_02_alternative_die_klasse_qopenglwindow)
+- [x] [2.1. Using the class](docs/en.html#_verwendung_der_klasse)
+- [x] [2.2. The QOpenGLWindow implementation](docs/en.html#_die_implementierung_der_klasse_qopenglwindow)
+- [x] [2.2.1. Constructor](docs/en.html#_constructor)
+- [x] [2.2.2. Event handlers](docs/en.html#_ereignisbehandlungsroutinen)
+- [x] [2.2.3. Initialization](docs/en.html#_initialisierung)
+- [x] [2.3. Drawing with an index buffer](docs/en.html#_zeichnen_mit_index_elementpuffern)
 - [ ] [2.3.1. Shader program](docs/en.html#_shaderprogramm)
 - [ ] [2.3.2. Initializing interleaved vertex buffers](docs/en.html#_initialisierung_von_gemischten_vertex_puffern)
-- [ ] [2.3.3. Index (element) buffer](docs/en.html#_element_indexpuffer)
-- [ ] [2.3.4. Attributes in an interleaved vertex array](docs/en.html#_attribute_im_gemischten_vertexarray)
-- [ ] [2.3.5. Releasing buffers](docs/en.html#_freigabe_der_puffer)
-- [ ] [2.3.6. Rendering](docs/en.html#_rendern_2)
+- [x] [2.3.3. Index (element) buffer](docs/en.html#_element_indexpuffer)
+- [x] [2.3.4. Attributes in an interleaved vertex array](docs/en.html#_attribute_im_gemischten_vertexarray)
+- [x] [2.3.5. Releasing buffers](docs/en.html#_freigabe_der_puffer)
+- [x] [2.3.6. Rendering](docs/en.html#_rendern_2)
 - [ ] [2.4. Summary](docs/en.html#_zusammenfassung)
 
 ## 3. Tutorial 03: A rendering window embedded in QDialog
@@ -71,11 +73,11 @@ Supported platforms and OpenGL version was checked against the Qt 6.8 reference,
 - [ ] [3.2.3. Summary](docs/en.html#_zusammenfassung_2)
 
 ## 4. Tutorial 04: Using QOpenGLWidget
-- [ ] [Chapter opening](docs/en.html#_tutorial_04_verwendung_des_qopenglwidget)
-- [ ] [4.1. What QOpenGLWidget provides](docs/en.html#_was_bietet_das_qopenglwidget)
-- [ ] [4.1.1. Adapting the inheritance hierarchy](docs/en.html#_anpassung_der_vererbungshierarchie)
-- [ ] [4.1.2. Initialization](docs/en.html#_initialisierung_2)
-- [ ] [4.1.3. Embedding in another QWidget](docs/en.html#_einbettung_in_ein_anderes_qwidget)
+- [x] [Chapter opening](docs/en.html#_tutorial_04_verwendung_des_qopenglwidget)
+- [x] [4.1. What QOpenGLWidget provides](docs/en.html#_was_bietet_das_qopenglwidget)
+- [x] [4.1.1. Adapting the inheritance hierarchy](docs/en.html#_anpassung_der_vererbungshierarchie)
+- [x] [4.1.2. Initialization](docs/en.html#_initialisierung_2)
+- [x] [4.1.3. Embedding in another QWidget](docs/en.html#_einbettung_in_ein_anderes_qwidget)
 - [ ] [4.2. Performance comparison](docs/en.html#_performance_vergleich)
 - [ ] [4.3. Transparency](docs/en.html#_transparenz)
 - [ ] [4.3.1. With QOpenGLWidget](docs/en.html#_mit_qopenglwidget)

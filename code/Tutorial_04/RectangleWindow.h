@@ -12,11 +12,13 @@ License    : BSD License,
 #ifndef RectangleWindow_H
 #define RectangleWindow_H
 
+#include <QColor>
 #include <QOpenGLVertexArrayObject>
 #include <QOpenGLBuffer>
 #include <QOpenGLShaderProgram>
 #include <QOpenGLWidget>
 #include <QOpenGLFunctions>
+#include <vector>
 
 /*	This is the window that shows the two triangles to form a rectangle.
 	We derive from our QOpenGLWidget base class and implement the
@@ -40,6 +42,8 @@ protected:
 	void paintGL() Q_DECL_OVERRIDE;
 
 private:
+	void cleanup();
+
 	// modifies the scene a bit and call updateScene() afterwards
 	// when already in the final state, doesn't do anything
 	void animate();
@@ -48,13 +52,14 @@ private:
 	QOpenGLVertexArrayObject	m_vao;
 	// Vertex buffer (positions and colors, interleaved storage mode).
 	QOpenGLBuffer				m_vertexBufferObject;
-	// Index buffer to draw two rectangles
+	// Index buffer to draw the two triangles.
 	QOpenGLBuffer				m_indexBufferObject;
 
 	// Holds the compiled shader programs.
 	QOpenGLShaderProgram		*m_program;
 
 	std::vector<float>			m_vertexBufferData;
+	bool						m_colorsDirty = false;
 
 	// Stores the target colors that we animate towards
 	std::vector<QColor>			m_toColors;

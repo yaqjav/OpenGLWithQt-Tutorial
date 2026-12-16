@@ -5,6 +5,8 @@
 > [GitHub Pages](https://yaqjav.github.io/OpenGLWithQt-Tutorial/) · [Oryginał / German original](https://ghorwin.github.io/OpenGLWithQt-Tutorial/) · [BSD 3-Clause](LICENSE)
 
 > **LearnOpenGL z Qt 6 / LearnOpenGL with Qt 6** · [PL](https://yaqjav.github.io/OpenGLWithQt-Tutorial/qt6/pl.html#qt6-learning-path) · [EN](https://yaqjav.github.io/OpenGLWithQt-Tutorial/qt6/en.html#qt6-learning-path) · [Postęp migracji / Migration checklist](QT6-MIGRATION.md)
+>
+> **Orbital Courier** · [Projekt końcowy (PL)](https://yaqjav.github.io/OpenGLWithQt-Tutorial/qt6/pl.html#qt6-orbital-courier) · [Final project (EN)](https://yaqjav.github.io/OpenGLWithQt-Tutorial/qt6/en.html#qt6-orbital-courier)
 
 # OpenGL + Qt Tutorial
 A tutorial to use OpenGL within Qt Widgets applications. A comprehensive discussion of many Qt Wrapper and convenience classes and functions to assist with OpenGL development. Includes discussion of best-practice approaches for many topics, including  input handling and battery-efficient render-on-demand.

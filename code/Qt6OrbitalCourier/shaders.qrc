@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>shaders/scene.vert</file>
+        <file>shaders/scene.frag</file>
+    </qresource>
+</RCC>

@@ -11,7 +11,9 @@ License    : BSD License,
 
 #include "RectangleWindow.h"
 
+#include <QColor>
 #include <QDebug>
+#include <vector>
 
 RectangleWindow::RectangleWindow() :
 	m_program(nullptr)
@@ -20,23 +22,22 @@ RectangleWindow::RectangleWindow() :
 
 
 RectangleWindow::~RectangleWindow() {
-	// resource cleanup
+	if (!context())
+		return;
 
-	// since we release resources related to an OpenGL context,
-	// we make this context current before cleaning up our resources
 	makeCurrent();
-
-	// resource cleanup
 	m_vao.destroy();
 	m_vertexBufferObject.destroy();
 	m_indexBufferObject.destroy();
 	delete m_program;
+	doneCurrent();
 }
 
 
 void RectangleWindow::initializeGL() {
 	// this function is called once, when the window is first shown, i.e. when
 	// the the window content is first rendered
+	initializeOpenGLFunctions();
 
 	// build and compile our shader program
 	// ------------------------------------
@@ -101,7 +102,7 @@ void RectangleWindow::initializeGL() {
 	m_vao.create();
 	m_vao.bind();
 
-	unsigned int indices[] = {  // note that we start from 0!
+	const GLuint indices[] = {
 		0, 1, 3,   // first triangle
 		1, 2, 3    // second triangle
 	};
@@ -124,6 +125,10 @@ void RectangleWindow::initializeGL() {
 	m_program->enableAttributeArray(1);
 	int colorOffset = 3*sizeof(float);
 	m_program->setAttributeBuffer(1, GL_FLOAT, colorOffset, 3, stride);
+
+	// Leave the EBO attached to this VAO.
+	m_vao.release();
+	m_vertexBufferObject.release();
 }
 
 
@@ -134,12 +139,8 @@ void RectangleWindow::paintGL() {
 
 	// use our shader program
 	m_program->bind();
-	// bind the vertex array object, which in turn binds the vertex buffer object and
-	// sets the attribute buffer in the OpenGL context
+	// Restore both vertex attribute configurations and the EBO binding.
 	m_vao.bind();
-	// For old Intel drivers you may need to explicitely re-bind the index buffer, because
-	// these drivers do not remember the binding-state of the index/element-buffer in the VAO
-	//	m_indexBufferObject.bind();
 
 	// now draw the two triangles via index drawing
 	// - GL_TRIANGLES - draw individual triangles via elements
