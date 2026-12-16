@@ -2890,7 +2890,7 @@ Passend zum VSync wird das UpdateRequest-Event verschickt, was zum OpenGL Render
 <p>Gdy okno zostanie zmienione, Qt zawsze wysyła ResizeEvent, <code>ResizeEvent</code> a następnie <code>ExposeEvent</code> ExposeEvent. Dlatego <em>nie</em> należy wywoływać <code>renderLater()</code> <code>SceneView::resizeEvent()</code> SceneView::resizeEvent!</p>
 </div>
 <div class="paragraph">
-<p>Bez wywołania <code>renderLater()</code> renderowaniaPóźniej w obsłudze ResizeEvent uzyskuje się w powiększeniu okna następującą kolejność połączeń:</p>
+<p>Poniżej zapis zdarzeń przy powiększaniu okna, gdy obsługa <code>resizeEvent()</code> pomija wywołanie <code>renderLater()</code>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -2903,7 +2903,7 @@ SceneView::paintGL(): Rendering to: 1224 x 892</pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Jeśli zamiast tego zadzwonisz <code>renderLater()</code> renderaLater, otrzymasz:</p>
+<p>Po dodaniu <code>renderLater()</code> do <code>resizeEvent()</code> w zapisie pojawia się dodatkowe żądanie odrysowania.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -3317,7 +3317,7 @@ SceneView::paintGL(): Rendering to: 1288 x 912</pre>
 <p>W tej funkcji używane są teraz funkcje zapytania, tzn. stan menedżera stanu klawiatury/myszki nie jest zmieniony. Należy również zauważyć, że zapytanie po wykonaniu koła myszy oddzielnie.</p>
 </div>
 <div class="paragraph">
-<p>Jeśli zostanie wykryty odpowiedni ruch klucza lub myszy, wywołanie znaku jest zawieszone w pętli zdarzeń<code>renderLater()</code> renderLater (pochodzi następny VSync), a <code>m_inputEventReceived</code> flaga m_inputEventReceied jest ustawiona, a następnie kontrola wraca do pętli zdarzeń.</p>
+<p>Gdy <code>checkInput()</code> wykryje wejście wpływające na kamerę, ustawia <code>m_inputEventReceived</code> i wywołuje <code>renderLater()</code>. Flaga informuje, że przy rysowaniu kolejnej klatki trzeba przeliczyć pozycję lub kierunek kamery.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -3464,7 +3464,7 @@ SceneView::paintGL(): Rendering to: 1288 x 912</pre>
 <div class="sect3">
 <h4 id="_auf_gedrückte_tasten_reagieren">5.4.4. Reakcja na wciśnięte klawisze</h4>
 <div class="paragraph">
-<p>Jak wyjaśniono powyżej, przepis jest żądany tylko podczas rejestracji naciśnięcia klawisza. Powiedzmy, że prawy przycisk myszy jest naciśnięty, a klucz do przodu W jest przytrzymany. Następnie wysyła system operacyjny (lub Menedżer okien) w regularnych odstępach czasu zdarzenia KeyPress (np. 50 na sekundę, w zależności od ustawienia). Są one następnie oznaczone <code>AutoRepeat</code> i w związku z tym nie prowadzą do zmiany w wejściu menedżera stanu, ale do ponownego prześwietlenia ponownego nagrania (wywołanie checkInput).<code>checkInput()</code> A ponieważ przycisk odpowiedni dla kamery jest przytrzymany, <code>renderLater()</code> żądany jest nowy rysunek za pośrednictwem renderaLater. W konsekwencji obraz szarpie się wtedy w rytm kluczowej częstotliwości powtarzania... niezbyt przyjemnie się przygląda.</p>
+<p>Przy wciśniętym prawym przycisku myszy i przytrzymanym <kbd>W</kbd> system przesyła kolejne zdarzenia <code>QEvent::KeyPress</code>. Zdarzenie z <code>QKeyEvent::isAutoRepeat()</code> nie zmienia stanu klawisza, ale nadal wywołuje <code>checkInput()</code>. Ponieważ <kbd>W</kbd> pozostaje wciśnięte, <code>renderLater()</code> zamawia następną klatkę. Jeśli tylko te zdarzenia napędzają ruch, jego płynność zależy od tempa powtarzania ustawionego w systemie.</p>
 </div>
 <div class="paragraph">
 <p>Dlatego sprawdzanie wciśniętych kluczy musi być wykonywane regularnie, tj. raz na ramkę. A właściwym miejscem do tego jest koniec <code>paintGL()</code> funkcji paintGL:</p>
@@ -3588,10 +3588,10 @@ SceneView::paintGL(): Rendering to: 1288 x 912</pre>
 </tbody></table>
 </div>
 <div class="paragraph">
-<p>Funkcja <code>uniformLocation()</code> wyszukuje <code>uniform</code> deklaracje w obu programach shaderów, czyli zmiennych, które są dostępne dla programu shader niezależnie od wierzchołka lub fragmentu. Są one ponumerowane podczas kompilacji i lewej strony, a indeks odpowiedni dla jednolitej nazwy zmiennej można określić <code>uniformLocation()</code> lokalizacji.</p>
+<p>Po połączeniu programu shaderów <code>uniformLocation()</code> zwraca lokalizację aktywnej zmiennej <code>uniform</code> o podanej nazwie. Program może korzystać z tej zmiennej w dowolnym etapie, w którym ją zadeklarowano.</p>
 </div>
 <div class="paragraph">
-<p>Podczas korzystania z shadera można następnie ustawić odpowiednią wartość za pomocą <a href="https://doc.qt.io/qt-5/qopenglshaderprogram.html#setUniformValue">setUniformValue(</a>) (patrz także przykłady programu Shader w sekcji "Obiekty podpiszaczki").</p>
+<p>Po aktywowaniu programu ustaw wartość zmiennej metodą <a href="https://doc.qt.io/qt-5/qopenglshaderprogram.html#setUniformValue"><code>QOpenGLShaderProgram::setUniformValue()</code></a>. W <code>SceneView::render()</code> widać to przy ustawianiu macierzy <code>m_worldToView</code> i kolorów siatki.</p>
 </div>
 <div class="paragraph">
 <p>Same programy shaderów nie wiedzą, do których obiektów służą do rysowania. Również zmienne (mundury), których potrzebują do funkcji, są zwykle przechowywane w innym miejscu. Dlatego w klasie nie ma więcej pracy.</p>
