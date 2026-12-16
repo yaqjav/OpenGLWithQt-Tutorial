@@ -4,11 +4,11 @@ Migrate the English tutorial section by section on the qt6 branch. Use the Qt 6.
 
 Each checkbox is one task. Update the linked section and the example code it directly depends on, check the relevant Qt documentation, and record any build or runtime checks. A chapter opening and its subsections are separate tasks.
 
-First in progress: [Main topics](docs/en.html#_kernthemen).
+Main topics was checked against the Qt 6.8 reference. This documentation change did not require a build.
 
 ## Introduction
 - [ ] [Chapter opening](docs/en.html#_einf%C3%BChrung)
-- [ ] [Main topics](docs/en.html#_kernthemen)
+- [x] [Main topics](docs/en.html#_kernthemen)
 - [ ] [Supported platforms and OpenGL version](docs/en.html#_plattformunterst%C3%BCtzung_und_opengl_version)
 - [ ] [Getting started](docs/en.html#_grundlagen)
 

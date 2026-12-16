@@ -416,54 +416,45 @@ pre.rouge .gs {
 <div class="sect2">
 <h3 id="_kernthemen">Main topics</h3>
 <div class="paragraph">
-<p>This tutorial covers the following topics.</p>
+<p>This tutorial explores how to add desktop OpenGL rendering to Qt 6 applications. The examples start with a native <code>QWindow</code>, then show how <code>QOpenGLWindow</code> handles the rendering lifecycle and how <code>QOpenGLWidget</code> fits into a Qt Widgets layout.</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>Several ways to integrate OpenGL into a Qt Widgets application, including error handling.</p>
+<p>Choose an OpenGL surface, make its context current, and handle initialization and rendering errors.</p>
 </li>
 <li>
-<p>Using Qt wrapper classes in place of direct OpenGL calls. The documentation for some of these classes is rather sparse.</p>
+<p>Use Qt classes to manage shaders, buffers, and textures, and call OpenGL through the current context’s function wrappers.</p>
 </li>
 <li>
-<p>Handling keyboard and mouse input.</p>
+<p>Handle keyboard and mouse events to move a camera or select objects.</p>
 </li>
 <li>
-<p>Rendering on demand in CAD and virtual design applications. Redrawing only when the camera or scene changes saves battery power.</p>
+<p>Render on demand. In a CAD-style view, schedule an update when the camera or scene changes. Qt also requests updates when the window needs repainting.</p>
 </li>
 </ul>
 </div>
-<div class="admonitionblock note">
-<table>
-<tbody><tr>
-<td class="icon">
-<i class="fa icon-note" title="Note"></i>
-</td>
-<td class="content">
 <div class="paragraph">
-<p>One way to achieve this is to render only the 3D scene, while handling other input in standard widgets. Some 3D engines draw dialogs, fields and other controls as part of the scene. In that case, typing each digit into a field can force a redraw of the entire scene, reducing battery life and keeping the laptop fan busy.</p>
-</div>
-</td>
-</tr>
-</tbody></table>
+<p>For a plain <code>QWindow</code>, call <a href="https://doc.qt.io/qt-6.8/qwindow.html#requestUpdate"><code>requestUpdate()</code></a> to request a frame. For a <code>QOpenGLWidget</code>, use <a href="https://doc.qt.io/qt-6.8/qopenglwidget.html#details"><code>update()</code></a> and draw the scene in <code>paintGL()</code>. Standard widgets can handle editing and other controls outside the 3D view.</p>
 </div>
 <div class="paragraph">
-<p>The examples require at least <strong>Qt 5.4</strong>. Qt 5.9, which shipped with the author’s Ubuntu 18.04 system, is a suitable baseline. The guide was written for Qt 5.</p>
+<p>In Qt 6, the classes you use determine which CMake targets your application links:</p>
 </div>
-<div class="admonitionblock caution">
-<table>
-<tbody><tr>
-<td class="icon">
-<i class="fa icon-caution" title="Caution"></i>
-</td>
-<td class="content">
+<div class="ulist">
+<ul>
+<li>
+<p><code>Qt6::Gui</code> provides <a href="https://doc.qt.io/qt-6.8/qopenglcontext.html"><code>QOpenGLContext</code></a> and <a href="https://doc.qt.io/qt-6.8/qopenglfunctions.html"><code>QOpenGLFunctions</code></a>.</p>
+</li>
+<li>
+<p><code>Qt6::OpenGL</code> provides <a href="https://doc.qt.io/qt-6.8/qopenglwindow.html"><code>QOpenGLWindow</code></a> and classes such as <a href="https://doc.qt.io/qt-6.8/qopenglshaderprogram.html"><code>QOpenGLShaderProgram</code></a>.</p>
+</li>
+<li>
+<p><code>Qt6::OpenGLWidgets</code> provides <a href="https://doc.qt.io/qt-6.8/qopenglwidget.html"><code>QOpenGLWidget</code></a>.</p>
+</li>
+</ul>
+</div>
 <div class="paragraph">
-<p>For backward compatibility, the Qt 5 OpenGL module still contains classes whose names begin with <code>QGL...</code>. These classes are obsolete. In newer Qt 5 applications, the helper classes for OpenGL windows are in the Qt GUI module.</p>
-</div>
-</td>
-</tr>
-</tbody></table>
+<p>The legacy <code>QGL*</code> classes were removed in Qt 6. See <a href="https://doc.qt.io/qt-6.8/opengl-changes-qt6.html">Changes to Qt OpenGL</a> for the module moves and other porting details.</p>
 </div>
 </div>
 <div class="sect2">
