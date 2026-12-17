@@ -18,7 +18,7 @@ Each checkbox is one task. Keep API identifiers unchanged in both languages. For
 - [x] [Package the Windows build](docs/en.html#qt6-courier-package): `windeployqt` assembled the capstone package, and its self-test passed with Qt and MinGW removed from `PATH` on the build computer.
 - [ ] Check the visible windows, frame presentation and physical keyboard controls on the Windows desktop. Repeat the project and packaging checks on a second PC.
 - [x] [Camera](docs/en.html#qt6-courier-camera-code): compare an overview and a player-follow camera, and use Qt events to switch between them. The follow view was verified in the capstone framebuffer test.
-- [ ] [Colors](https://learnopengl.com/Lighting/Colors): add the separate light-color exercise and visualize the light source.
+- [x] [Colors](docs/en.html#qt6-colors): compare object and light RGB colors with a separate light marker. Windows Qt 6.12/MinGW framebuffer checks passed for three light colors; visible controls remain unverified.
 - [ ] [Materials](https://learnopengl.com/Lighting/Materials): expose strengths and shininess as material properties.
 - [ ] [Lighting maps](https://learnopengl.com/Lighting/Lighting-maps): add diffuse and specular maps with Qt textures.
 - [ ] [Light casters](https://learnopengl.com/Lighting/Light-casters): verify directional, point and spot lights.
@@ -29,7 +29,7 @@ Main topics was checked against the Qt 6.8 reference. This documentation change 
 Supported platforms and OpenGL version was checked against the Qt 6.8 reference, Apple documentation and the example sources. No build or runtime checks were run for this section.
 
 ## Introduction
-- [ ] [Chapter opening](docs/en.html#_einf%C3%BChrung)
+- [x] [Chapter opening](docs/en.html#_einf%C3%BChrung)
 - [x] [Main topics](docs/en.html#_kernthemen)
 - [x] [Supported platforms and OpenGL version](docs/en.html#_plattformunterst%C3%BCtzung_und_opengl_version)
 - [ ] [Getting started](docs/en.html#_grundlagen)
@@ -56,7 +56,7 @@ Supported platforms and OpenGL version was checked against the Qt 6.8 reference,
 - [x] [2.2.2. Event handlers](docs/en.html#_ereignisbehandlungsroutinen)
 - [x] [2.2.3. Initialization](docs/en.html#_initialisierung)
 - [x] [2.3. Drawing with an index buffer](docs/en.html#_zeichnen_mit_index_elementpuffern)
-- [ ] [2.3.1. Shader program](docs/en.html#_shaderprogramm)
+- [x] [2.3.1. Shader program](docs/en.html#_shaderprogramm): corrected shader names and linking in EN and PL and explained color interpolation. Tutorial 02 built with Qt 6.12.0 and MinGW on Windows; a framebuffer check compared interpolated colors at sample points. A visible window was not checked.
 - [ ] [2.3.2. Initializing interleaved vertex buffers](docs/en.html#_initialisierung_von_gemischten_vertex_puffern)
 - [x] [2.3.3. Index (element) buffer](docs/en.html#_element_indexpuffer)
 - [x] [2.3.4. Attributes in an interleaved vertex array](docs/en.html#_attribute_im_gemischten_vertexarray)

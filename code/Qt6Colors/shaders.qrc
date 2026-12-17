@@ -1,0 +1,7 @@
+<RCC>
+  <qresource prefix="/">
+    <file>scene.vert</file>
+    <file>surface.frag</file>
+    <file>lamp.frag</file>
+  </qresource>
+</RCC>

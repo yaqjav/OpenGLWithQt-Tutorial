@@ -244,6 +244,7 @@ pre.rouge .gs {
 </li>
 <li><a href="#qt6-textures">Tekstury w Qt 6</a></li>
 <li><a href="#qt6-transforms">Transformacje i głębokość w Qt 6</a></li>
+<li><a href="#qt6-colors">Kolor światła i przedmiotu w Qt 6</a></li>
 <li><a href="#qt6-basic-lighting">Podstawowe oświetlenie w Qt 6</a></li>
 <li><a href="#qt6-orbital-courier">Projekt końcowy: Orbital Courier</a>
 <ul class="sectlevel2">
@@ -404,10 +405,10 @@ pre.rouge .gs {
 <h2 id="_einführung">Wprowadzenie</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Poradnik zakłada znajomość podstaw OpenGL. Przykłady można wykorzystać jako punkt wyjścia, a głównym celem jest zrozumienie klas Qt i właściwe użycie funkcji, które udostępniają.</p>
+<p>Poradnik łączy naukę OpenGL z praktycznymi przykładami w Qt. Zacznij od <a href="#qt6-learning-path">ścieżki LearnOpenGL z Qt 6</a>, która prowadzi od okna i trójkąta do małej gry. Oryginalne rozdziały dokładniej omawiają klasy Qt i mogą wymagać wcześniejszej znajomości OpenGL.</p>
 </div>
 <div class="paragraph">
-<p>Tekst skupia się na aplikacjach technicznych, w których animacje odgrywają niewielką rolę. W takich aplikacjach warto oszczędnie korzystać z grafiki 3D, żeby wydłużyć czas pracy laptopa na baterii.</p>
+<p>Oryginalny poradnik skupia się na aplikacjach technicznych i wydajnym renderowaniu. Ścieżka Qt 6 wprowadza również animację, obsługę sterowania i projekt gry.</p>
 </div>
 <div class="paragraph">
 <p>Poradnik jest też dostępny w niemieckiej wersji PDF.</p>
@@ -416,7 +417,7 @@ pre.rouge .gs {
 <p><a href="https://github.com/ghorwin/OpenGLWithQt-Tutorial/raw/master/docs/OpenGLQtTutorial.pdf" class="bare">https://github.com/ghorwin/OpenGLWithQt-Tutorial/raw/master/docs/OpenGLQtTutorial.pdf</a></p>
 </div>
 <div class="paragraph">
-<p>Kod przykładów i źródła poradnika znajdują się na GitHubie.</p>
+<p><a href="https://github.com/yaqjav/OpenGLWithQt-Tutorial/tree/qt6">Gałąź Qt 6</a> zawiera tę wersję poradnika i jej przykłady. Oryginalny poradnik i jego źródła są dostępne tutaj:</p>
 </div>
 <div class="paragraph">
 <p><a href="https://github.com/ghorwin/OpenGLWithQt-Tutorial" class="bare">https://github.com/ghorwin/OpenGLWithQt-Tutorial</a></p>
@@ -439,6 +440,7 @@ pre.rouge .gs {
 <li><p><strong>Rysowanie indeksowane.</strong> Zbuduj <a href="#_tutorial_02_alternative_die_klasse_qopenglwindow">prostokąt z dwóch trójkątów</a> i porównaj układ czterech wierzchołków z EBO z sześcioma wierzchołkami bez EBO.</p></li>
 <li><p><strong>Tekstury.</strong> W <a href="#qt6-textures">ćwiczeniu z teksturą</a> przypisz współrzędne UV, przekaż sampler do GLSL i porównaj filtry.</p></li>
 <li><p><strong>Transformacje i głębokość.</strong> W <a href="#qt6-transforms">ćwiczeniu z parą kwadratów</a> zmienisz macierz modelu, sprawdzisz zasłanianie i przycinanie przy kamerze.</p></li>
+<li><p><strong>Kolory.</strong> Porównaj wygląd przedmiotu przy trzech barwach światła w <a href="#qt6-colors">ćwiczeniu z kolorami</a>.</p></li>
 <li><p><strong>Pierwsze ćwiczenie z oświetleniem.</strong> W <a href="#qt6-basic-lighting">Podstawowym oświetleniu w Qt</a> zbuduj prosty shader Phonga i zobacz osobno składowe ambient, diffuse i specular. Projekt ustawia już widok, więc możesz zacząć zaraz po ćwiczeniach z trójkątem.</p></li>
 <li><p><strong>Przyciski i scena w jednym oknie.</strong> W <a href="#_tutorial_04_verwendung_des_qopenglwidget">Poradniku 04</a> sprawdź, jak sygnał przycisku zmienia dane i wywołuje rysowanie w <code>QOpenGLWidget</code>.</p></li>
 <li><p>Zbuduj pierwszą grę w <a href="#qt6-orbital-courier">Orbital Courier</a>. Połącz krok po kroku scenę 3D, klawiaturę, kolizje i interfejs Qt.</p></li>
@@ -1496,7 +1498,7 @@ FragColor = vec4(triangleColor.rgb * brightness, triangleColor.a);</code></pre>
 <div class="sect3">
 <h4 id="_shaderprogramm">2.3.1. Program shaderów</h4>
 <div class="paragraph">
-<p>Podobnie jak w <em>Tutorial 01</em>, inicjalizacja zaczyna się bez zmian, tworząc i kompilując program shader. Ponieważ kolory są używane tym razem, oba programy shaderów muszą być dostosowane:</p>
+<p>Podobnie jak w <em>Tutorial 01</em>, podczas inicjalizacji powstaje program shaderów. W tym przykładzie shader wierzchołków i shader fragmentów przekazują kolory wierzchołków do obrazu.</p>
 </div>
 <div class="listingblock">
 <div class="title">Vertexshader "shaders/pass_through.vert"</div>
@@ -1523,15 +1525,15 @@ FragColor = vec4(triangleColor.rgb * brightness, triangleColor.a);</code></pre>
 <div class="ulist">
 <ul>
 <li>
-<p>lokalizacja układu 0 = pozycja (jako współrzędna vec3)</p>
+<p>Lokalizacja atrybutu 0 to pozycja wierzchołka jako <code>vec3</code>.</p>
 </li>
 <li>
-<p>lokalizacja układu 1 = kolor (również jako vec3, rgb wartości kolorów każdy w zakresie 0..1)</p>
+<p>Lokalizacja atrybutu 1 to kolor jako <code>vec3</code>. Składowe RGB mają w tym przykładzie wartości od 0 do 1.</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>Wartość koloru wierzchołka jest przekazywana jako zmienna <em>wyjściowa</em> FragColor po prostu jako vec4, a następnie dociera, już interpolowana<em>, jako</em> fragColor w shaderze fragmentów. Tam jest emitowany bez zmian.</p>
+<p>Shader wierzchołków zapisuje kolor każdego wierzchołka do wyjścia <code>fragColor</code> typu <code>vec4</code>, ustawiając alfa na 1. OpenGL interpoluje tę wartość wewnątrz każdego trójkąta, więc shader fragmentów otrzymuje kolor pośredni między kolorami jego wierzchołków. Shader fragmentów kopiuje go do <code>finalColor</code>. Więcej o tym mechanizmie znajdziesz w <a href="https://learnopengl.com/Getting-started/Shaders">LearnOpenGL: Shaders</a> oraz w naszym <a href="#qt6-shader-exercise">ćwiczeniu z GLSL</a>.</p>
 </div>
 <div class="listingblock">
 <div class="title">Fragment shader "shaders/simple.frag"</div>
@@ -1549,7 +1551,7 @@ FragColor = vec4(triangleColor.rgb * brightness, triangleColor.a);</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Ładowanie, kompilowanie i pozostawienie shaderów w programie shadera odbywa się w taki sam sposób, jak <em>w Tutorial 01</em>.</p>
+<p>W <code>RectangleWindow::initializeGL()</code> metoda <code>addShaderFromSourceFile()</code> wczytuje i kompiluje każdy shader z zasobów Qt. Następnie <code>link()</code> łączy je w program. Jeśli któryś z tych kroków się nie powiedzie, przykład wypisuje dziennik programu przez <code>qDebug()</code>.</p>
 </div>
 </div>
 <div class="sect3">
@@ -1780,6 +1782,19 @@ m_vertexBufferObject.release();</code></pre>
 <li><p><strong>Porównaj głębokość i przycinanie.</strong> Naciśnij <kbd>1</kbd>, a klawiszem <kbd>D</kbd> przełączaj test głębokości. Po jego włączeniu w miejscu nakładania widać bliższy, turkusowy kwadrat. Po wyłączeniu wygrywa ostatnie rysowanie, więc w tym samym miejscu pojawia się dalszy kwadrat bursztynowy. Naciśnij <kbd>3</kbd>, by ustawić turkusowy kwadrat zaledwie 0,1 jednostki od kamery, przed płaszczyzną bliską odległą o 0,2 jednostki. Kwadrat znika także przy wyłączonym teście głębokości. Okno żąda 24-bitowego bufora głębokości, a <code>draw()</code> czyści go w każdej klatce.</p></li>
 </ol>
 <p><strong>Sprawdź wynik.</strong> Uruchom program z argumentem <code>--self-test</code>. W Windowsie powyższe polecenia zwykle tworzą plik <code>release/Qt6Transforms.exe</code>. Test rysuje do bufora ramki z buforem głębokości i sprawdza piksele w miejscu nakładania przy włączonym i wyłączonym teście głębokości, po przesunięciu i obrocie oraz po przycięciu płaszczyzną bliską. Test przeszedł na Windowsie z Qt 6.12, MinGW i OpenGL 3.3 core.</p>
+</div>
+</div>
+<div class="sect1">
+<h2 id="qt6-colors">Kolor światła i przedmiotu w Qt 6</h2>
+<div class="sectionbody">
+<p>Duży kwadrat przedstawia powierzchnię, a mały oznacza źródło światła. Porównaj ich barwy i zobacz, jak łączą się wartości RGB przedmiotu i światła. Dwuwymiarowy obraz jest uproszczeniem. Znacznik pokazuje wybrany kolor światła, ale przykład nie oblicza jego kierunku ani odległości. W następnym <a href="#qt6-basic-lighting">ćwiczeniu z oświetleniem</a> dodasz kierunek i odbicia. <a href="https://learnopengl.com/Lighting/Colors">LearnOpenGL: Colors</a></p>
+<ol>
+<li><p><strong>Zbuduj projekt.</strong> Otwórz <code>code/Qt6Colors/Qt6Colors.pro</code> z gałęzi Qt 6 w Qt Creator, wybierz zestaw Qt 6 dla komputera i uruchom projekt. Możesz też uruchomić <code>qmake "ścieżka-do-repozytorium/code/Qt6Colors/Qt6Colors.pro"</code> w pustym katalogu budowania, wpisując własną ścieżkę do repozytorium. Następnie uruchom <code>mingw32-make</code> dla MinGW lub <code>make</code> na Linuksie i macOS. <a href="https://github.com/yaqjav/OpenGLWithQt-Tutorial/tree/qt6/code/Qt6Colors">Kod przykładu</a></p></li>
+<li><p><strong>Porównaj światła.</strong> Przekaż fokus oknu przykładu. Naciśnij <kbd>1</kbd>, aby wybrać światło białe, <kbd>2</kbd> zielone, a <kbd>3</kbd> niebieskawe. Mały kwadrat zmienia się na kolor światła. Duży kwadrat jest pomarańczowy przy białym świetle, ciemnozielony przy zielonym i przygaszony przy niebieskawym.</p></li>
+<li><p><strong>Prześledź obliczenie.</strong> W <code>ColorScene::draw()</code> kolor powierzchni to <code>(0.8, 0.5, 0.3)</code>. Qt przekazuje go wraz z kolorem światła do programu powierzchni za pomocą <code>QOpenGLShaderProgram::setUniformValue()</code>. W <code>surface.frag</code> każda składowa RGB jest mnożona osobno. Dla zielonego światła <code>(0, 1, 0)</code> wynik to <code>(0, 0.5, 0)</code>. Znacznik ma osobny shader fragmentów <code>lamp.frag</code>, który pokazuje kolor światła bezpośrednio.</p></li>
+<li><p><strong>Poeksperymentuj.</strong> Zmień kolor powierzchni w <code>ColorScene::draw()</code> na <code>QVector3D(0.0f, 0.0f, 1.0f)</code>, przebuduj i porównaj tryby 1 oraz 2. Przy białym świetle powierzchnia jest niebieska. Przy zielonym jest czarna, bo iloczyn składowych RGB wynosi zero. Przywróć pierwotny kolor przed uruchomieniem testu.</p></li>
+</ol>
+<p><strong>Sprawdź wynik.</strong> W katalogu budowania MinGW na Windowsie uruchom <code>release/Qt6Colors.exe --self-test</code>. Test rysuje trzy tryby poza ekranem i sprawdza piksele powierzchni oraz znacznika. Przeszedł na Windowsie z Qt 6.12, MinGW i OpenGL 3.3 core. Sterowanie w widocznym oknie i pozostałe systemy nie zostały sprawdzone.</p>
 </div>
 </div>
 <div class="sect1">
