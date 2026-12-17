@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 2.0.20">
 <meta name="author" content="Andreas Nicolai">
-<title>OpenGL + Qt 6 Tutorial</title>
+<title>OpenGL + Qt Tutorial</title>
 <style>
 /* Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
 
@@ -178,10 +178,10 @@ pre.rouge .gs {
   font-weight: bold;
 }
 </style>
-<link rel="alternate" hreflang="pl" href="pl.html"><link rel="alternate" hreflang="en" href="en.html"><link rel="alternate" hreflang="de" href="../de.html"></head>
+<link rel="alternate" hreflang="pl" href="pl.html"><link rel="alternate" hreflang="en" href="en.html"><link rel="alternate" hreflang="de" href="de.html"></head>
 <body class="article toc2 toc-left">
 <div id="header">
-<h1>OpenGL + Qt 6 Tutorial</h1><nav aria-label="Languages" style="margin-block:1rem"><a href="./" style="margin-right:1rem">Languages</a><a href="pl.html" lang="pl" hreflang="pl" style="margin-right:1rem">Polski</a><a href="en.html" lang="en" hreflang="en" style="margin-right:1rem" aria-current="page">English</a><a href="../de.html" lang="de" hreflang="de">Deutsch</a></nav><p style="font-size:.875rem">Machine-assisted translation of Andreas Nicolai’s German tutorial. This preview combines LearnOpenGL exercises with Andreas Nicolai’s Qt tutorial. Sections awaiting migration still describe Qt 5.</p>
+<h1>OpenGL + Qt Tutorial</h1><nav aria-label="Languages" style="margin-block:1rem"><a href="./" style="margin-right:1rem">Languages</a><a href="pl.html" lang="pl" hreflang="pl" style="margin-right:1rem">Polski</a><a href="en.html" lang="en" hreflang="en" style="margin-right:1rem" aria-current="page">English</a><a href="de.html" lang="de" hreflang="de">Deutsch</a></nav><p style="font-size:.875rem">Machine-assisted translation of Andreas Nicolai’s German tutorial. This preview combines LearnOpenGL exercises with Andreas Nicolai’s Qt tutorial. Sections awaiting migration still describe Qt 5.</p>
 <div class="details">
 <span id="author" class="author">Andreas Nicolai</span><br>
 <span id="email" class="email"><a href="mailto:andreas.nicolai@gmx.net">andreas.nicolai@gmx.net</a></span><br>
@@ -244,6 +244,7 @@ pre.rouge .gs {
 </li>
 <li><a href="#qt6-textures">Textures with Qt 6</a></li>
 <li><a href="#qt6-transforms">Transforms and depth with Qt 6</a></li>
+<li><a href="#qt6-colors">Light and object colors with Qt 6</a></li>
 <li><a href="#qt6-basic-lighting">Basic lighting with Qt 6</a></li>
 <li><a href="#qt6-orbital-courier">Final project: Orbital Courier</a>
 <ul class="sectlevel2">
@@ -404,10 +405,10 @@ pre.rouge .gs {
 <h2 id="_einführung">Introduction</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>This tutorial assumes that you already know OpenGL. You can use the examples as a starting point. The main goal is to understand Qt’s classes and use the functionality they provide.</p>
+<p>This guide combines OpenGL concepts with practical examples built using Qt. Begin with the <a href="#qt6-learning-path">LearnOpenGL with Qt 6 learning path</a> to build up from a window and a triangle to a small game. The original chapters also explore Qt classes in more detail and may assume some OpenGL knowledge.</p>
 </div>
 <div class="paragraph">
-<p>The guide focuses on technical applications where animation plays little part. The goal is to use 3D graphics efficiently, conserving resources and extending laptop battery life.</p>
+<p>The original tutorial focuses on technical applications and efficient rendering. The Qt 6 learning path also introduces animation, input and a game project.</p>
 </div>
 <div class="paragraph">
 <p>The original German tutorial is also available as a PDF.</p>
@@ -416,7 +417,7 @@ pre.rouge .gs {
 <p><a href="https://github.com/ghorwin/OpenGLWithQt-Tutorial/raw/master/docs/OpenGLQtTutorial.pdf" class="bare">https://github.com/ghorwin/OpenGLWithQt-Tutorial/raw/master/docs/OpenGLQtTutorial.pdf</a></p>
 </div>
 <div class="paragraph">
-<p>The example code and tutorial sources are available on GitHub.</p>
+<p>The <a href="https://github.com/yaqjav/OpenGLWithQt-Tutorial/tree/qt6">Qt 6 branch</a> contains this edition and its examples. The original tutorial and its sources are available here:</p>
 </div>
 <div class="paragraph">
 <p><a href="https://github.com/ghorwin/OpenGLWithQt-Tutorial" class="bare">https://github.com/ghorwin/OpenGLWithQt-Tutorial</a></p>
@@ -439,6 +440,7 @@ pre.rouge .gs {
 <li><p><strong>Indexed drawing.</strong> Build <a href="#_tutorial_02_alternative_die_klasse_qopenglwindow">a rectangle from two triangles</a> and compare four vertices with an EBO to six vertices without one.</p></li>
 <li><p><strong>Textures.</strong> In the <a href="#qt6-textures">texture exercise</a>, assign UV coordinates, send a sampler to GLSL and compare texture filters.</p></li>
 <li><p><strong>Transforms and depth.</strong> With <a href="#qt6-transforms">two squares</a>, change the model matrix, test occlusion and explore the camera’s near clip plane.</p></li>
+<li><p><strong>Colors.</strong> Compare an object's color under three lights in the <a href="#qt6-colors">color exercise</a>.</p></li>
 <li><p><strong>First lighting exercise.</strong> Use <a href="#qt6-basic-lighting">Basic Lighting with Qt</a> to build a simple Phong shader and inspect ambient, diffuse and specular light separately. The project already sets up the view, so you can start here immediately after the triangle.</p></li>
 <li><p><strong>Buttons and a scene in one window.</strong> In <a href="#_tutorial_04_verwendung_des_qopenglwidget">Tutorial 04</a> see how a button signal changes your data and triggers rendering in a <code>QOpenGLWidget</code>.</p></li>
 <li><p>Build your first game in <a href="#qt6-orbital-courier">Orbital Courier</a>. Put a 3D scene, keyboard controls, collisions and a Qt interface together one step at a time.</p></li>
@@ -552,7 +554,7 @@ pre.rouge .gs {
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="../images/Tutorial_01_mac.png" alt="Tutorial_01">
+<img src="./images/Tutorial_01_mac.png" alt="Tutorial_01">
 </div>
 <div class="title">Figure 1. Output of Tutorial_01 on macOS</div>
 </div>
@@ -1448,7 +1450,7 @@ FragColor = vec4(triangleColor.rgb * brightness, triangleColor.a);</code></pre>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="../images/Tutorial_02_linux.png" alt="A rectangle with four corner colours blended across two triangles">
+<img src="./images/Tutorial_02_linux.png" alt="A rectangle with four corner colours blended across two triangles">
 </div>
 <div class="title">Figure 2. Rectangle from the original Tutorial 02 on Linux</div>
 </div>
@@ -1499,7 +1501,7 @@ FragColor = vec4(triangleColor.rgb * brightness, triangleColor.a);</code></pre>
 <div class="sect3">
 <h4 id="_shaderprogramm">2.3.1. Shader program</h4>
 <div class="paragraph">
-<p>As in <em>Tutorial 01</em>, the initialization starts unchanged with creating and compiling the shader program. Since colors are used this time, both shader programs must be adapted:</p>
+<p>As in <em>Tutorial 01</em>, initialization creates a shader program. This example uses a vertex shader and a fragment shader to pass colors from the vertices to the pixels.</p>
 </div>
 <div class="listingblock">
 <div class="title">Vertexshader "shaders/pass_through.vert"</div>
@@ -1534,7 +1536,7 @@ FragColor = vec4(triangleColor.rgb * brightness, triangleColor.a);</code></pre>
 </ul>
 </div>
 <div class="paragraph">
-<p>The color value of a vertex is passed on as an output variable <em>fragColor</em> simply as vec4 and then arrives, already interpolated, <em>as a fragColor</em> in the fragment shader. There it is issued unchanged.</p>
+<p>The vertex shader writes each vertex color to the <code>vec4</code> output <code>fragColor</code>, setting alpha to 1. OpenGL interpolates that output across each triangle, so the fragment shader receives a color between its vertices' colors. The fragment shader copies it to <code>finalColor</code>. See <a href="https://learnopengl.com/Getting-started/Shaders">LearnOpenGL: Shaders</a> for another explanation and try the <a href="#qt6-shader-exercise">GLSL exercise</a>.</p>
 </div>
 <div class="listingblock">
 <div class="title">Fragment shader "shaders/simple.frag"</div>
@@ -1552,7 +1554,7 @@ FragColor = vec4(triangleColor.rgb * brightness, triangleColor.a);</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>The loading, compiling and left of the shaders in the shader program is done in the same way as <em>in Tutorial 01</em>.</p>
+<p>In <code>RectangleWindow::initializeGL()</code>, <code>addShaderFromSourceFile()</code> loads and compiles each shader from the Qt resource. Then <code>link()</code> combines them into the program. If either step fails, the example writes the program log with <code>qDebug()</code>.</p>
 </div>
 </div>
 <div class="sect3">
@@ -1783,6 +1785,19 @@ m_vertexBufferObject.release();</code></pre>
 <li><p><strong>Compare depth and clipping.</strong> Press <kbd>1</kbd> and toggle the depth test with <kbd>D</kbd>. With depth enabled, the near cyan square wins in the overlap. With depth disabled, the last draw wins, so the far amber square covers the overlap. Press <kbd>3</kbd> to put the cyan square only 0.1 units from the camera, inside the 0.2-unit near plane. It disappears even with depth testing disabled. The window requests a 24-bit depth buffer, and <code>draw()</code> clears it each frame.</p></li>
 </ol>
 <p><strong>Check the result.</strong> Run the executable with <code>--self-test</code>. On Windows, the build above typically produces <code>release/Qt6Transforms.exe</code>. The self-test renders into a framebuffer with a depth attachment and checks pixels for overlap with and without the depth test, for the shifted and rotated square, and for near-plane clipping. The checks passed on Windows with Qt 6.12, MinGW and OpenGL 3.3 core.</p>
+</div>
+</div>
+<div class="sect1">
+<h2 id="qt6-colors">Light and object colors with Qt 6</h2>
+<div class="sectionbody">
+<p>In this exercise a large square represents a surface and a smaller square represents a light source. Compare their colors and learn how the surface and light RGB values combine. The two-dimensional picture is a simplified model: the marker shows the selected light color but does not calculate light direction or distance. The next <a href="#qt6-basic-lighting">lighting exercise</a> adds direction and reflections. <a href="https://learnopengl.com/Lighting/Colors">LearnOpenGL: Colors</a></p>
+<ol>
+<li><p><strong>Build the project.</strong> Open <code>code/Qt6Colors/Qt6Colors.pro</code> from the Qt 6 branch in Qt Creator, select a desktop Qt 6 kit and run it. Alternatively, run <code>qmake "path-to-repo/code/Qt6Colors/Qt6Colors.pro"</code> in an empty build directory, replacing <code>path-to-repo</code> with the repository path. Then run <code>mingw32-make</code> with MinGW or <code>make</code> on Linux or macOS. <a href="https://github.com/yaqjav/OpenGLWithQt-Tutorial/tree/qt6/code/Qt6Colors">Example source</a></p></li>
+<li><p><strong>Compare the lights.</strong> Give the window keyboard focus. Press <kbd>1</kbd> for white, <kbd>2</kbd> for green and <kbd>3</kbd> for a bluish light. The small square changes to the light color. The large square is orange under white light, dark green under green light and muted under the bluish light.</p></li>
+<li><p><strong>Follow the calculation.</strong> In <code>ColorScene::draw()</code> the surface color is <code>(0.8, 0.5, 0.3)</code>. Qt passes it and the chosen light to the surface program using <code>QOpenGLShaderProgram::setUniformValue()</code>. In <code>surface.frag</code> each RGB component is multiplied separately. For green light <code>(0, 1, 0)</code> the result is <code>(0, 0.5, 0)</code>. The marker has its own fragment shader, <code>lamp.frag</code>, which displays the light color directly.</p></li>
+<li><p><strong>Experiment.</strong> Change the surface color in <code>ColorScene::draw()</code> to <code>QVector3D(0.0f, 0.0f, 1.0f)</code>, rebuild and compare modes 1 and 2. Under white light the surface is blue. Under green light the surface is black because the RGB product is zero. Restore the original color before running the baseline self-test.</p></li>
+</ol>
+<p><strong>Check the result.</strong> Run <code>release/Qt6Colors.exe --self-test</code> from a MinGW build directory on Windows. The test draws all three modes into an offscreen framebuffer and checks the surface and marker pixels. It passed on Windows with Qt 6.12, MinGW and OpenGL 3.3 core. Visible-window controls and other platforms have not been checked.</p>
 </div>
 </div>
 <div class="sect1">
@@ -2062,7 +2077,7 @@ windeployqt --release --no-translations .\courier-release\Qt6OrbitalCourier.exe
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="../images/Tutorial_03_win10.png" alt="Tutorial_03">
+<img src="./images/Tutorial_03_win10.png" alt="Tutorial_03">
 </div>
 <div class="title">Figure 3. Tutorial_03 (Windows 10 Screenshot)</div>
 </div>
@@ -2624,7 +2639,7 @@ Passend zum VSync wird das UpdateRequest-Event verschickt, was zum OpenGL Render
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="../images/Tutorial_05_linux.png" alt="Tutorial_05">
+<img src="./images/Tutorial_05_linux.png" alt="Tutorial_05">
 </div>
 <div class="title">Figure 5. Tutorial_05 (Linux Screenshot), "The World of 10000 and a Box"</div>
 </div>
@@ -4126,7 +4141,7 @@ SceneView::paintGL(): Rendering to: 1288 x 912</pre>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="../images/Tutorial_05_gridplain.png" alt="Grid">
+<img src="./images/Tutorial_05_gridplain.png" alt="Grid">
 </div>
 <div class="title">Figure 6. Simple grid grid (single-color) with visible finite extension</div>
 </div>
@@ -4190,7 +4205,7 @@ SceneView::paintGL(): Rendering to: 1288 x 912</pre>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="../images/Tutorial_05_grid_vertexshaderfade.png" alt="Grid fade in the vertex shader">
+<img src="./images/Tutorial_05_grid_vertexshaderfade.png" alt="Grid fade in the vertex shader">
 </div>
 <div class="title">Figure 7. Mesh grid with vertex-based dimming</div>
 </div>
@@ -4250,7 +4265,7 @@ SceneView::paintGL(): Rendering to: 1288 x 912</pre>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="../images/Tutorial_05_grid_fragshaderfade.png" alt="Grid fade in the fragment shader">
+<img src="./images/Tutorial_05_grid_fragshaderfade.png" alt="Grid fade in the fragment shader">
 </div>
 <div class="title">Figure 8. Grating grid with fragment-based dimming (fog/fog effect)</div>
 </div>
@@ -4654,7 +4669,7 @@ b.transform(trans.toMatrix());</pre>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="../images/Tutorial_05_BoxVertexNumbering.png" alt="Box Vertex Numbering">
+<img src="./images/Tutorial_05_BoxVertexNumbering.png" alt="Box Vertex Numbering">
 </div>
 <div class="title">Figure 9. Numbering of the knots (vertices) of the box</div>
 </div>
@@ -4714,7 +4729,7 @@ b.transform(trans.toMatrix());</pre>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="../images/Tutorial_05_vertexbuffer.png" alt="Vertex Buffer Layout">
+<img src="./images/Tutorial_05_vertexbuffer.png" alt="Vertex Buffer Layout">
 </div>
 <div class="title">Figure 10. Vertexxuffer memory layout</div>
 </div>
@@ -4810,7 +4825,7 @@ b.transform(trans.toMatrix());</pre>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="../images/Tutorial_05_PlaneVertexNumbering.png" alt="Face vertex numbering">
+<img src="./images/Tutorial_05_PlaneVertexNumbering.png" alt="Face vertex numbering">
 </div>
 <div class="title">Figure 11. Page numbering and generated triangle elements</div>
 </div>
@@ -5555,7 +5570,7 @@ int main(int argc, char **argv) {
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="../images/Tutorial_07_RayTracking.png" alt="Tutorial_07">
+<img src="./images/Tutorial_07_RayTracking.png" alt="Tutorial_07">
 </div>
 <div class="title">Figure 12. Tutorial_07, Visualization of a screen beam</div>
 </div>
@@ -6285,7 +6300,7 @@ int main(int argc, char **argv) {
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="../images/Tutorial_08_Textures.png" alt="Tutorial_08">
+<img src="./images/Tutorial_08_Textures.png" alt="Tutorial_08">
 </div>
 <div class="title">Figure 13. Tutorial_08, Textures</div>
 </div>
@@ -6664,7 +6679,7 @@ int main(int argc, char **argv) {
 <div class="sectionbody">
 <div class="imageblock">
 <div class="content">
-<img src="../images/Tutorial_09_FramebufferImageKernel.png" alt="Tutorial_09">
+<img src="./images/Tutorial_09_FramebufferImageKernel.png" alt="Tutorial_09">
 </div>
 <div class="title">Figure 14. Tutorial_09, Framebuffer with kernel effects</div>
 </div>
