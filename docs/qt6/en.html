@@ -515,28 +515,28 @@ pre.rouge .gs {
 <div class="sect2">
 <h3 id="_grundlagen">Getting started</h3>
 <div class="paragraph">
-<p>The author recommends these English-language sites for getting started with OpenGL.</p>
+<p>Start with the <a href="#qt6-learning-path">Qt 6 learning path</a> in this guide. The following English-language resources explain OpenGL concepts and provide additional examples.</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p><a href="https://learnopengl.com" class="bare">https://learnopengl.com</a> offers clear illustrations and a mix of C++ and C. Its first few chapters should cover the commands and techniques used in this guide.</p>
+<p><a href="https://learnopengl.com">LearnOpenGL</a> explains topics such as vertices, shaders and lighting with illustrations and C++ examples. Its window tutorial uses GLFW and GLAD; the exercises in this guide use Qt for the window, context and OpenGL function access. Compare the steps in <a href="#_tutorial_01_opengl_innerhalb_eines_qwindow">Tutorial 01</a>.</p>
 </li>
 <li>
-<p><a href="http://antongerdelan.net/opengl" class="bare">http://antongerdelan.net/opengl</a> provides illustrations and explanations of individual topics.</p>
+<p><a href="https://antongerdelan.net/opengl/">Anton's OpenGL tutorials</a> provide illustrations and explanations of individual topics.</p>
 </li>
 <li>
-<p><a href="http://www.opengl-tutorial.org" class="bare">http://www.opengl-tutorial.org</a> is an introductory series that uses C and GLUT.</p>
+<p><a href="https://www.opengl-tutorial.org/">OpenGL Tutorial</a> introduces modern OpenGL with C++ examples. Its first tutorial uses GLFW for window creation and GLEW for OpenGL function loading.</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>The guide draws in part on other tutorials available online.</p>
+<p>The <a href="https://doc.qt.io/qt-6.8/qtopengl-index.html">Qt 6.8 OpenGL documentation</a> describes the Qt classes used by the examples. The original guide also refers to this historical Qt 5 article:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p><a href="https://www.trentreed.net/blog/qt5-opengl-part-0-creating-a-window" class="bare">https://www.trentreed.net/blog/qt5-opengl-part-0-creating-a-window</a> documents experiments with graphics. The text and comments offer ideas, although some examples should be used with care as templates for your own program. These details were one motivation for writing this guide.</p>
+<p><a href="https://www.trentreed.net/blog/qt5-opengl-part-0-creating-a-window">Qt5 OpenGL: Creating a Window</a> documents graphics experiments with Qt 5. Consult the Qt 6 documentation and the updated examples here when working with Qt 6.</p>
 </li>
 </ul>
 </div>
@@ -609,14 +609,14 @@ pre.rouge .gs {
 <div class="sect2">
 <h3 id="_qwidget_näher_betrachtet">1.1. A closer look at QWindow</h3>
 <div class="paragraph">
-<p>To use <code>QWindow</code> in this example, subclass it and implement a few functions. Here is a minimal class declaration.</p>
+<p>In this example, <code>OpenGLWindow</code> derives from <code>QWindow</code> and handles window events. The following abbreviated declaration shows the event handlers. The complete class also inherits <code>QOpenGLFunctions</code> and declares rendering functions and the context pointer in <a href="https://github.com/yaqjav/OpenGLWithQt-Tutorial/blob/qt6/code/Tutorial_01/OpenGLWindow.h"><code>OpenGLWindow.h</code></a>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
 <pre class="rouge highlight"><code data-lang="c++"><span class="k">class</span> <span class="nc">OpenGLWindow</span> <span class="o">:</span> <span class="k">public</span> <span class="n">QWindow</span> <span class="p">{</span>
 	<span class="n">Q_OBJECT</span>
 <span class="nl">public:</span>
-	<span class="k">explicit</span> <span class="n">OpenGLWindow</span><span class="p">(</span><span class="n">QWindow</span> <span class="o">*</span><span class="n">parent</span> <span class="o">=</span> <span class="mi">0</span><span class="p">);</span>
+	<span class="k">explicit</span> <span class="n">OpenGLWindow</span><span class="p">(</span><span class="n">QWindow</span> <span class="o">*</span><span class="n">parent</span> <span class="o">=</span> <span class="k">nullptr</span><span class="p">);</span>
 
     <span class="c1">// ... other public members ...</span>
 
@@ -656,18 +656,18 @@ pre.rouge .gs {
 </div>
 </div>
 <div class="paragraph">
-<p>Call <a href="https://doc.qt.io/qt-6.8/qwindow.html#setSurfaceType"><code>setSurfaceType(QWindow::OpenGLSurface)</code></a> to select an OpenGL drawing surface for the window.</p>
+<p>Call <a href="https://doc.qt.io/qt-6.8/qwindow.html#setSurfaceType"><code>setSurfaceType(QWindow::OpenGLSurface)</code></a> before the native window surface is created. This selects the surface type; the example creates and activates a separate <code>QOpenGLContext</code> later in <code>renderNow()</code>. The constructor excerpt omits the context pointer initialization.</p>
 </div>
 <div class="paragraph">
-<p>The Qt Framework now sends two interesting events:</p>
+<p>The example responds to two events:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p><code>QEvent::UpdateRequest</code> we should redraw the widget</p>
+<p><code>QEvent::UpdateRequest</code> is scheduled for the window by <a href="https://doc.qt.io/qt-6.8/qwindow.html#requestUpdate"><code>requestUpdate()</code></a>. In this example <code>renderLater()</code> requests it.</p>
 </li>
 <li>
-<p><code>QEvent::Expose</code> - the window (or part of it) is now visible and should be updated</p>
+<p><code>QEvent::Expose</code> reports a change in the window's exposed state. It can arrive when the window becomes exposed or ceases to be exposed.</p>
 </li>
 </ul>
 </div>
@@ -682,10 +682,10 @@ pre.rouge .gs {
 </div>
 </div>
 <div class="paragraph">
-<p>We simply forward the request to drawing the image to a function that does this (we will be able to do this soon).</p>
+<p>The handler calls <code>renderNow()</code>. That function first checks <code>isExposed()</code> and returns without drawing when the window is not exposed.</p>
 </div>
 <div class="paragraph">
-<p>In the implementation of the generic <code>event()</code> handling , we only pick out the <code>UpdateRequest</code> event:</p>
+<p>The general <code>event()</code> handler intercepts <code>QEvent::UpdateRequest</code> and passes all other events to <code>QWindow::event()</code>:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -701,7 +701,7 @@ pre.rouge .gs {
 </div>
 </div>
 <div class="paragraph">
-<p>This would then make our task clear - to implement a function <code>renderNow()</code> that draws with OpenGL.</p>
+<p>For <code>UpdateRequest</code>, it calls <code>renderNow()</code> and returns <code>true</code> to mark the event handled. The next section explains how <code>renderNow()</code> creates the context and draws.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1560,10 +1560,10 @@ FragColor = vec4(triangleColor.rgb * brightness, triangleColor.a);</code></pre>
 <div class="sect3">
 <h4 id="_initialisierung_von_gemischten_vertex_puffern">2.3.2. Initializing interleaved vertex buffers</h4>
 <div class="paragraph">
-<p>Next, the vertex buffer created. This time, not only coordinates are written in the buffer, but also colors, alternating (= <em>interleaved</em>) (see <a href="https://learnopengl.com/Getting-started/Hello-Triangle" class="bare">https://learnopengl.com/Getting-started/Hello-Triangle</a> for an explanation).</p>
+<p>Next, store each vertex's position and color together in one vertex buffer. This arrangement is called <em>interleaved</em>. The <a href="https://learnopengl.com/Getting-started/Hello-Triangle">LearnOpenGL: Hello Triangle</a> lesson introduces vertex buffers; this Qt example adds a color alongside each position.</p>
 </div>
 <div class="paragraph">
-<p>A rectangle is drawn by two triangles. We need 4 points for that. The vertex buffer memory block should look like this at the end: <code>p0c0|p1c1|p2c2|p3c3</code> where p represents a position (vec3) and c is a color (vec3). The data is first defined separately in static arrays.</p>
+<p>The two triangles share four corners. Initially, <code>vertices</code> contains four XYZ positions and <code>vertexColors</code> contains their four colors. The following loop combines them as <code>p0 c0 | p1 c1 | p2 c2 | p3 c3</code>. Each position <code>p</code> has three floats and each color <code>c</code> has three RGB floats, so one vertex occupies six floats and all four occupy 24 floats.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1586,7 +1586,7 @@ FragColor = vec4(triangleColor.rgb * brightness, triangleColor.a);</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>The still separate data is now copied to a common storage area.</p>
+<p>The local <code>vertexBufferData</code> vector holds this interleaved data before upload. For each vertex, the loop copies XYZ into elements 0–2, then obtains RGB values in the range 0 to 1 from <code>QColor</code> and writes them into elements 3–5. Advancing <code>buf</code> by six floats moves to the next vertex.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1609,10 +1609,10 @@ FragColor = vec4(triangleColor.rgb * brightness, triangleColor.a);</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>There are certainly many other variants to copy the data to the memory block in the desired order.</p>
+<p>For example, the first vertex uses position <code>(0.8, 0.8, 0.0)</code> and the color <code>#f6a509</code>. Changing only this first color changes the upper-right corner after rebuilding, while OpenGL interpolates colors across the triangles.</p>
 </div>
 <div class="paragraph">
-<p>It may be noticeable that the common buffer store is in a local creation <code>std::vector</code>. This raises the question of the (required) service life for these buffer storage devices.</p>
+<p>The vector is local to <code>initializeGL()</code>. The following code creates and binds an OpenGL vertex buffer, then initializes its storage from that vector. <code>StaticDraw</code> describes the expected usage pattern. <a href="https://doc.qt.io/qt-6.8/qopenglbuffer.html">QOpenGLBuffer</a></p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1627,10 +1627,10 @@ FragColor = vec4(triangleColor.rgb * brightness, triangleColor.a);</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>In the last call, the buffer store is actually <em>copied</em>. Calling <code>allocate()</code> is both storage reservation in the OpenGL buffer, as well as copying the data (as with <code>memcpy</code>).</p>
+<p><code>allocate()</code> allocates <code>vertexBufferData.size() * sizeof(float)</code> bytes in the bound OpenGL buffer and initializes them from the supplied data. The size is expressed in bytes, not in number of floats. The next section explains how the indices select these four records.</p>
 </div>
 <div class="paragraph">
-<p>After that, the Vector <code>vertexBufferData</code> is no longer needed, or could even be used and modified for more buffers.</p>
+<p>Once <code>allocate()</code> returns, the local vector may be modified or destroyed. The OpenGL buffer retains its own data until it is replaced or destroyed. See the <a href="#_attribute_im_gemischten_vertexarray">attribute setup</a> for the stride and color offset used to read each record.</p>
 </div>
 </div>
 <div class="sect3">
@@ -1733,13 +1733,13 @@ m_vertexBufferObject.release();</code></pre>
 <div class="sect2">
 <h3 id="_zusammenfassung">2.4. Summary</h3>
 <div class="paragraph">
-<p><code>QOpenGLWindow::NoPartialUpdate</code> <code>QOpenGLWindow</code> is in the  mode actually comparable to our minimalist <code>OpenGLWindow</code> from <em>Tutorial 01</em>. Some overhead is available, but it should not matter in real applications. So there is nothing wrong with starting directly with <code>QOpenGLWindow</code>.</p>
+<p>In this example, <code>QOpenGLWindow</code> provides the OpenGL context and calls <code>initializeGL()</code> and <code>paintGL()</code>. The default <code>QOpenGLWindow::NoPartialUpdate</code> mode redraws the whole surface on an update, without an extra framebuffer for partial updates. <a href="https://doc.qt.io/qt-6.8/qopenglwindow.html#UpdateBehavior-enum">Qt documentation: UpdateBehavior</a></p>
 </div>
 <div class="paragraph">
-<p>But if you do not need the additional functions (QPainter drawing, buffer sliding, etc.) <code>QOpenGLWindow</code>, you can <code>OpenGLWindow</code> also continue with the slim OpenGLWindow <em>from Tutorial 01</em>.</p>
+<p>The result is a rectangle made of two triangles on a dark blue background. The four vertex colors blend across its surface. An interleaved vertex buffer stores positions and colors, while an index buffer selects six vertex references for the two triangles. <a href="https://learnopengl.com/Getting-started/Hello-Triangle">LearnOpenGL: Hello Triangle</a> explains indexed drawing using the same OpenGL concepts.</p>
 </div>
 <div class="paragraph">
-<p>How to get such a QWindow-based (native) OpenGL window integrated into a widgets application, <em>describes Tutorial 03</em>.</p>
+<p>Continue to <a href="#_tutorial_03_renderfenster_in_einem_qdialog_eingebettet">Tutorial 03</a> for a window embedded in a Qt Widgets application, or try <a href="#_tutorial_04_verwendung_des_qopenglwidget">Tutorial 04</a> with <code>QOpenGLWidget</code>.</p>
 </div>
 </div>
 </div>
