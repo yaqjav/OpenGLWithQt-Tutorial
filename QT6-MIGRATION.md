@@ -32,12 +32,12 @@ Supported platforms and OpenGL version was checked against the Qt 6.8 reference,
 - [x] [Chapter opening](docs/en.html#_einf%C3%BChrung)
 - [x] [Main topics](docs/en.html#_kernthemen)
 - [x] [Supported platforms and OpenGL version](docs/en.html#_plattformunterst%C3%BCtzung_und_opengl_version)
-- [ ] [Getting started](docs/en.html#_grundlagen)
+- [x] [Getting started](docs/en.html#_grundlagen): reviewed learning resources, corrected the GLFW/GLEW description and linked the Qt 6.8 documentation in EN and PL.
 
 ## 1. Tutorial 01: OpenGL in a QWindow
 - [x] [Chapter opening](docs/en.html#_tutorial_01_opengl_innerhalb_eines_qwindow)
   Tutorial 01 opening (EN and PL): built the qmake project with Qt 6.12.0 and MinGW on Windows. An offscreen framebuffer check with the example’s rendering code verified OpenGL 3.3 core and sampled the expected triangle and background colors.
-- [ ] [1.1. A closer look at QWindow](docs/en.html#_qwidget_n%C3%A4her_betrachtet)
+- [x] [1.1. A closer look at QWindow](docs/en.html#_qwidget_n%C3%A4her_betrachtet): checked surface selection, context setup and event handling against the Qt 6.8 reference and Tutorial 01 source.
 - [ ] [1.2. A common base class for OpenGL rendering windows](docs/en.html#_allgemeing%C3%BCltige_basisklasse_f%C3%BCr_opengl_render_fenster)
 - [ ] [1.2.1. Initializing the OpenGL window](docs/en.html#_initialisierung_des_opengl_fensters)
 - [ ] [1.3. Implementing a concrete rendering window](docs/en.html#_implementierung_eines_konkreten_renderfensters)
@@ -57,12 +57,12 @@ Supported platforms and OpenGL version was checked against the Qt 6.8 reference,
 - [x] [2.2.3. Initialization](docs/en.html#_initialisierung)
 - [x] [2.3. Drawing with an index buffer](docs/en.html#_zeichnen_mit_index_elementpuffern)
 - [x] [2.3.1. Shader program](docs/en.html#_shaderprogramm): corrected shader names and linking in EN and PL and explained color interpolation. Tutorial 02 built with Qt 6.12.0 and MinGW on Windows; a framebuffer check compared interpolated colors at sample points. A visible window was not checked.
-- [ ] [2.3.2. Initializing interleaved vertex buffers](docs/en.html#_initialisierung_von_gemischten_vertex_puffern)
+- [x] [2.3.2. Initializing interleaved vertex buffers](docs/en.html#_initialisierung_von_gemischten_vertex_puffern): explained the 24-float layout and buffer lifetime in both languages against the Tutorial 02 source and Qt 6.8 documentation.
 - [x] [2.3.3. Index (element) buffer](docs/en.html#_element_indexpuffer)
 - [x] [2.3.4. Attributes in an interleaved vertex array](docs/en.html#_attribute_im_gemischten_vertexarray)
 - [x] [2.3.5. Releasing buffers](docs/en.html#_freigabe_der_puffer)
 - [x] [2.3.6. Rendering](docs/en.html#_rendern_2)
-- [ ] [2.4. Summary](docs/en.html#_zusammenfassung)
+- [x] [2.4. Summary](docs/en.html#_zusammenfassung): checked the rendering steps against Tutorial 02 and Qt 6.8 documentation. The example built with Qt 6.12 and MinGW on Windows; no visible window was checked for this section.
 
 ## 3. Tutorial 03: A rendering window embedded in QDialog
 - [ ] [Chapter opening](docs/en.html#_tutorial_03_renderfenster_in_einem_qdialog_eingebettet)
